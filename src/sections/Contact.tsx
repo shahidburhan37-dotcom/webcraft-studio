@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
-import { useMagnetic } from '../lib/hooks';
+import { useMagnetic, useReducedMotion } from '../lib/hooks';
 
 const TYPES = ['Business Website', 'E-Commerce Store', '3D Brand Experience', 'Redesign / Speed-up'];
 const BUDGETS = ['< $500', '$500 – $1.5k', '$1.5k – $4k', '$4k+'];
@@ -15,8 +15,10 @@ function MagneticSocial({ label, href }: { label: string; href: string }) {
   );
 }
 
-/** Unique Section 9: Deep Obsidian Studio Concierge Split with Rounded Glass 4-Step Brief */
+/** Effect 9: Opposing Kinetic Split-Headline + 3D Concierge Card Rise on Scroll */
 export default function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -27,6 +29,19 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // Scroll-driven opposing headline convergence + 3D tilt-up concierge card
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'start 32%'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.35 });
+  const line1X = useTransform(smooth, [0, 1], [-85, 0]);
+  const line2X = useTransform(smooth, [0, 1], [85, 0]);
+  const cardRotateX = useTransform(smooth, [0, 1], [20, 0]);
+  const cardY = useTransform(smooth, [0, 1], [85, 0]);
+  const cardScale = useTransform(smooth, [0, 1], [0.9, 1]);
+  const cardOpacity = useTransform(smooth, [0, 0.5, 1], [0.15, 0.85, 1]);
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -86,7 +101,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      ref={sectionRef}
       className="sec-contact"
+      style={{ overflow: 'hidden' }}
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -103,13 +120,13 @@ export default function Contact() {
         <span className="mono signal">07 — START A PROJECT</span>
 
         <motion.h2 className="contact-big" style={{ x: sx, y: sy, marginTop: '0.8rem' }}>
-          <span>Let&apos;s craft</span>
-          <span>
+          <motion.span style={reduced ? undefined : { x: line1X, willChange: 'transform' }}>Let&apos;s craft</motion.span>
+          <motion.span style={reduced ? undefined : { x: line2X, willChange: 'transform' }}>
             <em>something</em> bold.
-          </span>
+          </motion.span>
         </motion.h2>
 
-        <div className="contact-grid">
+        <div className="contact-grid" style={{ perspective: '1200px' }}>
           <div className="contact-info">
             <div>
               <div className="mono muted" style={{ marginBottom: '0.4rem' }}>
@@ -146,8 +163,21 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Rounded Glass Concierge Brief Card (distinct from all other sections) */}
-          <div className="concierge-card">
+          <motion.div
+            className="concierge-card"
+            style={
+              reduced
+                ? undefined
+                : {
+                    rotateX: cardRotateX,
+                    y: cardY,
+                    scale: cardScale,
+                    opacity: cardOpacity,
+                    transformOrigin: 'center bottom',
+                    willChange: 'transform, opacity',
+                  }
+            }
+          >
             <div className="concierge-top mono">
               <span className="signal">PROJECT BRIEF</span>
               <span className="muted">STEP 0{step + 1} / 04</span>
@@ -263,7 +293,7 @@ export default function Contact() {
                 </div>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

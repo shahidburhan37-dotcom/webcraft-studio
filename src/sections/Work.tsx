@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useInView, useScroll } from 'motion/react';
+import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { projects, type ProjectWithImages } from '../data/projects';
 import { useIsMobile, useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
@@ -8,7 +8,89 @@ import { BrowserFrame, Reveal } from '../components/ui';
 
 const ProjectBurst = lazy(() => import('../components/three/ProjectBurst'));
 
-/** Unique Section 4: 3D Curved Mirror-Floor Starburst + Alternating Full-Width Editorial Case-Study Rows */
+/** Effect 4: Each zig-zag project card swings & unfolds out of alternating 3D perspective on scroll */
+function PerspectiveProjectRow({ project, index }: { project: ProjectWithImages; index: number }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const reversed = index % 2 === 1;
+
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ['start end', 'start 38%'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.35 });
+
+  // Alternating 3D door-swing perspective unfold
+  const rotateY = useTransform(smooth, [0, 1], [reversed ? -18 : 18, 0]);
+  const rotateX = useTransform(smooth, [0, 1], [10, 0]);
+  const scale = useTransform(smooth, [0, 1], [0.86, 1]);
+  const opacity = useTransform(smooth, [0, 0.55, 1], [0.15, 0.85, 1]);
+  const infoY = useTransform(smooth, [0, 1], [55, 0]);
+
+  return (
+    <div ref={rowRef} style={{ perspective: '1200px' }}>
+      <article className={`zig-row ${reversed ? 'is-rev' : ''}`}>
+        <motion.div
+          className="zig-media"
+          style={
+            reduced
+              ? undefined
+              : {
+                  rotateY,
+                  rotateX,
+                  scale,
+                  opacity,
+                  transformStyle: 'preserve-3d',
+                  willChange: 'transform, opacity',
+                }
+          }
+        >
+          <Link
+            to={`/work/${project.slug}`}
+            data-cursor-label="INSPECT"
+            onClick={() => studioAudio.playTick()}
+            style={{ display: 'block' }}
+          >
+            <BrowserFrame project={project} />
+          </Link>
+        </motion.div>
+
+        <motion.div
+          className="zig-info"
+          style={reduced ? undefined : { y: infoY, opacity, willChange: 'transform, opacity' }}
+        >
+          <div className="zig-num">0{index + 1}</div>
+          <div className="mono signal">
+            {project.role.toUpperCase()} · {project.year}
+          </div>
+          <h3>{project.title}</h3>
+          <p className="muted">{project.summary}</p>
+          <div className="zig-tags">
+            {project.tech.map((t) => (
+              <span className="chip" key={t}>
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="zig-actions">
+            <Link
+              to={`/work/${project.slug}`}
+              className="btn btn-signal"
+              data-cursor="hover"
+              onClick={() => studioAudio.playTick()}
+            >
+              Case Study →
+            </Link>
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" data-cursor="hover">
+              Live Website ↗
+            </a>
+          </div>
+        </motion.div>
+      </article>
+    </div>
+  );
+}
+
 export default function Work() {
   const nav = useNavigate();
   const isMobile = useIsMobile();
@@ -26,7 +108,6 @@ export default function Work() {
 
   return (
     <section id="work" className="sec-work">
-      {/* 3D Curved Cinema Starburst + Dark Mirror Floor */}
       {show3DBurst ? (
         <div className="burst-wrap" ref={burstRef}>
           <div className="burst-sticky">
@@ -76,65 +157,10 @@ export default function Work() {
         </div>
       )}
 
-      {/* Alternating Full-Width Editorial Project Showcases (Zig-Zag Cinema Rows) */}
       <div className="container zig-list">
-        {projects.map((p, i) => {
-          const reversed = i % 2 === 1;
-          return (
-            <motion.article
-              key={p.slug}
-              className={`zig-row ${reversed ? 'is-rev' : ''}`}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.7 }}
-            >
-              <Link
-                to={`/work/${p.slug}`}
-                className="zig-media"
-                data-cursor-label="INSPECT"
-                onClick={() => studioAudio.playTick()}
-              >
-                <BrowserFrame project={p} />
-              </Link>
-
-              <div className="zig-info">
-                <div className="zig-num">0{i + 1}</div>
-                <div className="mono signal">
-                  {p.role.toUpperCase()} · {p.year}
-                </div>
-                <h3>{p.title}</h3>
-                <p className="muted">{p.summary}</p>
-                <div className="zig-tags">
-                  {p.tech.map((t) => (
-                    <span className="chip" key={t}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div className="zig-actions">
-                  <Link
-                    to={`/work/${p.slug}`}
-                    className="btn btn-signal"
-                    data-cursor="hover"
-                    onClick={() => studioAudio.playTick()}
-                  >
-                    Case Study →
-                  </Link>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost"
-                    data-cursor="hover"
-                  >
-                    Live Website ↗
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          );
-        })}
+        {projects.map((p, i) => (
+          <PerspectiveProjectRow key={p.slug} project={p} index={i} />
+        ))}
       </div>
     </section>
   );

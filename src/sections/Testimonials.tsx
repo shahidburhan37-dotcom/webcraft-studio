@@ -1,17 +1,32 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { testimonials } from '../data/site';
+import { useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 
-/** Unique Section 7: Centered Cinema Spotlight Quote Stage with Interactive Client Switcher */
+/** Effect 7: IMAX Lens Focus Pull (zooms down from 1.18 -> 1.0 and pulls from soft blur to razor-sharp on scroll) */
 export default function Testimonials() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
   const [idx, setIdx] = useState(0);
   const current = testimonials[idx];
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'start 35%'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 105, damping: 24, mass: 0.35 });
+  const scale = useTransform(smooth, [0, 1], [1.16, 1]);
+  const opacity = useTransform(smooth, [0, 0.65, 1], [0.15, 0.85, 1]);
+  const filter = useTransform(smooth, [0, 0.85, 1], ['blur(9px)', 'blur(1px)', 'blur(0px)']);
+
   return (
-    <section id="testimonials" className="sec-spotlight">
+    <section id="testimonials" className="sec-spotlight" ref={sectionRef} style={{ overflow: 'hidden' }}>
       <div className="container">
-        <div className="spot-wrap">
+        <motion.div
+          className="spot-wrap"
+          style={reduced ? undefined : { scale, opacity, filter, willChange: 'transform, opacity, filter' }}
+        >
           <span className="mono signal">05 — CLIENT VOICES</span>
 
           <div className="spot-stars" aria-label="5 out of 5 stars">
@@ -22,9 +37,9 @@ export default function Testimonials() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -14, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <blockquote className="spot-quote">“{current.quote}”</blockquote>
@@ -36,7 +51,6 @@ export default function Testimonials() {
             </AnimatePresence>
           </div>
 
-          {/* Interactive Client Selector Tabs */}
           <div className="spot-tabs" role="tablist" aria-label="Client testimonials">
             {testimonials.map((t, i) => (
               <button
@@ -56,7 +70,7 @@ export default function Testimonials() {
               </button>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

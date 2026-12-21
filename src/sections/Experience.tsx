@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { experience } from '../data/site';
+import { useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
 
-/** Unique Section 6: 4-Column Horizontal Architectural Blueprint Stepper */
+/** Effect 6: 3D Floor Flip-Up Blueprint Cascade (cards hinge upward out of 3D floor as blueprint line draws) */
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start 85%', 'end 60%'],
@@ -27,20 +29,20 @@ export default function Experience() {
           <p className="muted proc-sub">A fast, transparent 4-phase workflow designed to take your brand online without agency bloat.</p>
         </div>
 
-        {/* Horizontal Animated Gold Blueprint Line */}
         <div className="proc-rail" aria-hidden="true">
           <motion.i style={{ scaleX }} />
         </div>
 
-        <div className="proc-grid">
+        <div className="proc-grid" style={{ perspective: '1100px' }}>
           {experience.map((item, idx) => (
             <motion.article
               className="proc-step"
               key={item.role}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduced ? undefined : { opacity: 0, rotateX: 44, y: 70, scale: 0.92 }}
+              whileInView={reduced ? undefined : { opacity: 1, rotateX: 0, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
+              transition={{ type: 'spring', stiffness: 130, damping: 20, delay: idx * 0.11 }}
+              style={{ transformOrigin: 'center bottom', willChange: 'transform, opacity' }}
             >
               <div className="proc-ghost" aria-hidden="true">
                 0{idx + 1}
