@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trends in Computer Architecture — Interactive 3D Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Silicon Noir Technical Canvas Backdrop -->
+  <div class="bg-backdrop" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Interactive Three.js WebGL Canvas -->
+  <canvas id="canvas-3d" aria-label="Interactive 3D Computer Architecture Visualization"></canvas>
+
+  <!-- Asymmetric Scrim for Editorial Readability -->
+  <div class="stage-scrim" aria-hidden="true"></div>
+
+  <!-- Minimal Premium Top Header -->
+  <header class="top-header">
+    <div class="header-left">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">SILICON NOIR</span>
+      </div>
+      <span class="header-sep" aria-hidden="true">/</span>
+      <span class="header-topic" id="header-topic">Cover</span>
+    </div>
+
+    <nav class="header-controls" aria-label="Presentation Controls">
+      <button class="hdr-btn" id="btn-notes" type="button" title="Toggle Speaker Notes (N)">
+        Notes <kbd>N</kbd>
+      </button>
+      <button class="hdr-btn" id="btn-grid" type="button" title="Open Slide Overview (G)">
+        Overview <kbd>G</kbd>
+      </button>
+      <button class="hdr-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen (F)">
+        Fullscreen <kbd>F</kbd>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Left Content Column (Editorial Typography — No Heavy Card Clutter) -->
+  <main class="slide-stage" id="slide-stage">
+    <article class="slide-content" id="slide-content" aria-live="polite"></article>
+  </main>
+
+  <!-- Right 3D Information & Component Inspector Panel -->
+  <aside class="model-panel" id="model-panel" aria-label="3D Visualization Details">
+    <div class="model-meta">
+      <div class="model-id" id="model-id">MODEL 01 // PROCESSOR CORE</div>
+      <div class="model-title" id="model-title">Modern Processor Chip</div>
+      <div class="model-hint" id="model-hint">Drag to rotate • Scroll to zoom • Space to pause</div>
+    </div>
+
+    <!-- Interactive Component Chips / Scene Modes (populated per slide) -->
+    <div class="model-chips" id="model-chips" role="group" aria-label="3D Component Selector"></div>
+
+    <!-- Live Component Explanation Callout (updates when clicking 3D parts or chips) -->
+    <div class="model-callout" id="model-callout" hidden>
+      <div class="callout-label" id="callout-label"></div>
+      <div class="callout-desc" id="callout-desc"></div>
+    </div>
+  </aside>
+
+  <!-- Interactive 3D Lab Controls Toolbar -->
+  <div class="lab-toolbar" id="lab-toolbar" role="toolbar" aria-label="3D Model Controls">
+    <button class="lab-btn" id="btn-explode" type="button" title="Explode / Assemble Model (E)">
+      Explode <kbd>E</kbd>
+    </button>
+    <button class="lab-btn" id="btn-xray" type="button" title="Toggle X-Ray Wireframe Mode (X)">
+      X-Ray <kbd>X</kbd>
+    </button>
+    <button class="lab-btn active" id="btn-orbit" type="button" title="Toggle Auto-Rotation">
+      Auto-Rotate
+    </button>
+    <button class="lab-btn" id="btn-pause" type="button" title="Pause / Resume Animation (Space)">
+      Pause <kbd>Space</kbd>
+    </button>
+    <button class="lab-btn" id="btn-reset" type="button" title="Reset Camera Position (R)">
+      Reset <kbd>R</kbd>
+    </button>
+    <button class="lab-btn" id="btn-focus3d" type="button" title="3D Focus Mode — Full Visualization (H)">
+      3D Focus <kbd>H</kbd>
+    </button>
+  </div>
+
+  <!-- Minimal Bottom Navigation Dock -->
+  <footer class="bottom-dock">
+    <div class="dock-left">
+      <div class="slide-dots" id="slide-dots" aria-label="Slide Progress Dots"></div>
+    </div>
+
+    <div class="dock-right">
+      <button class="nav-btn" id="btn-prev" type="button" aria-label="Previous Slide" title="Previous Slide (Left Arrow)">
+        &larr;
+      </button>
+      <div class="slide-counter" id="slide-counter">
+        <strong id="counter-current">01</strong>
+        <span class="counter-sep">/</span>
+        <span id="counter-total">13</span>
+      </div>
+      <button class="nav-btn" id="btn-next" type="button" aria-label="Next Slide" title="Next Slide (Right Arrow)">
+        &rarr;
+      </button>
+    </div>
+  </footer>
+
+  <!-- Slim Bottom Progress Indicator -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Presenter Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notes-drawer" aria-label="Speaker Notes" aria-hidden="true">
+    <div class="notes-header">
+      <span class="notes-badge">SPEAKER NOTES</span>
+      <div class="notes-timer">
+        <span id="timer-display">00:00</span>
+        <button class="timer-btn" id="timer-toggle" type="button">Start</button>
+        <button class="timer-btn" id="timer-reset" type="button">Reset</button>
+        <button class="timer-btn" id="notes-close" type="button" aria-label="Close Notes">&times;</button>
+      </div>
+    </div>
+    <div class="notes-cue" id="notes-cue"></div>
+    <p class="notes-text" id="notes-text"></p>
+  </aside>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-label="Slide Overview" aria-hidden="true">
+    <div class="overview-header">
+      <div>
+        <div class="overview-kicker">SLIDE OVERVIEW</div>
+        <h2 class="overview-heading">Modern Trends in Computer Architecture</h2>
+      </div>
+      <button class="hdr-btn" id="overview-close" type="button">Close <kbd>Esc</kbd></button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <!-- Bundled Offline Three.js r128 + Presentation Modules -->
+  <script src="vendor/three.min.js"></script>
+  <script src="slides-data.js"></script>
+  <script src="scenes-3d.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
