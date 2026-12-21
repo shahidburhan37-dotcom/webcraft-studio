@@ -1,75 +1,62 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { testimonials } from '../data/site';
-import { Reveal, SectionHead } from '../components/ui';
+import { studioAudio } from '../lib/audio';
 
+/** Unique Section 7: Centered Cinema Spotlight Quote Stage with Interactive Client Switcher */
 export default function Testimonials() {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [maxDrag, setMaxDrag] = useState(0);
-
-  useEffect(() => {
-    const measure = () => {
-      if (!viewportRef.current || !trackRef.current) return;
-      const diff = trackRef.current.scrollWidth - viewportRef.current.clientWidth + 48;
-      setMaxDrag(Math.max(0, diff));
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
+  const [idx, setIdx] = useState(0);
+  const current = testimonials[idx];
 
   return (
-    <section id="testimonials" className="section">
+    <section id="testimonials" className="sec-spotlight">
       <div className="container">
-        <SectionHead label="CLIENT_FEEDBACK" index={6} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
-          <h2 className="sec-title" style={{ marginBottom: 0 }}>
-            <Reveal>
-              Kind <em>words</em>
-            </Reveal>
-          </h2>
-          <span className="mono muted">← DRAG TO EXPLORE →</span>
-        </div>
-      </div>
+        <div className="spot-wrap">
+          <span className="mono signal">05 — CLIENT VOICES</span>
 
-      <div className="tst-viewport" ref={viewportRef} data-cursor-label="DRAG">
-        <motion.div
-          ref={trackRef}
-          className="tst-track"
-          drag="x"
-          dragConstraints={{ left: -maxDrag, right: 0 }}
-          dragElastic={0.12}
-          dragTransition={{ bounceStiffness: 260, bounceDamping: 26 }}
-        >
-          {testimonials.map((t, idx) => {
-            const initials = t.name
-              .split(' ')
-              .map((w) => w[0])
-              .join('')
-              .slice(0, 2)
-              .toUpperCase();
-            return (
-              <motion.article
-                className="hud tst-card"
+          <div className="spot-stars" aria-label="5 out of 5 stars">
+            ★★★★★
+          </div>
+
+          <div className="spot-stage">
+            <AnimatePresence mode="wait">
+              <motion.div
                 key={idx}
-                whileTap={{ scale: 0.985 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <blockquote>{t.quote}</blockquote>
-                <div className="tst-who">
-                  <div className="av" aria-hidden="true">
-                    {initials}
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 500 }}>{t.name}</div>
-                    <div className="mono muted">{t.role}</div>
-                  </div>
+                <blockquote className="spot-quote">“{current.quote}”</blockquote>
+                <div className="spot-author">
+                  <strong>{current.name}</strong>
+                  <span className="mono muted"> · {current.role}</span>
                 </div>
-              </motion.article>
-            );
-          })}
-        </motion.div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Interactive Client Selector Tabs */}
+          <div className="spot-tabs" role="tablist" aria-label="Client testimonials">
+            {testimonials.map((t, i) => (
+              <button
+                key={t.name}
+                type="button"
+                role="tab"
+                aria-selected={i === idx}
+                className={`spot-tab ${i === idx ? 'on' : ''}`}
+                onClick={() => {
+                  studioAudio.playTick();
+                  setIdx(i);
+                }}
+                data-cursor="hover"
+              >
+                <span className="mono">0{i + 1}</span>
+                <span>{t.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

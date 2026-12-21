@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { site } from '../data/site';
 import { useMagnetic } from '../lib/hooks';
-import { Reveal, SectionHead } from '../components/ui';
+import { Reveal } from '../components/ui';
 import { WhatsAppIcon } from '../components/WhatsAppFloat';
 
+/** Unique Section 5: Full-Bleed Emerald × Gold Spotlight Ribbon with Giant Watermark */
 export default function WhatsAppCta() {
   const [copied, setCopied] = useState(false);
   const waBtnRef = useMagnetic<HTMLAnchorElement>(0.22);
@@ -16,56 +17,51 @@ export default function WhatsAppCta() {
   };
 
   return (
-    <section id="hire" className="section">
-      <div className="container">
-        <SectionHead label="BUILD_WITH_US" index={4} />
+    <section id="hire" className="sec-wa-ribbon">
+      <div className="wa-watermark" aria-hidden="true">
+        {site.whatsappDisplay}
+      </div>
 
+      <div className="container">
         <motion.div
-          className="hud wa-banner"
+          className="wa-ribbon-inner"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65 }}
         >
-          <div className="wa-banner-left">
-            <span className="mono wa-pill">
-              <span className="wa-dot" /> DIRECT WHATSAPP · FAST REPLY
-            </span>
-            <h2>
-              <Reveal>
-                Want a website built by <em>WebCraft Studio?</em>
-              </Reveal>
-            </h2>
-            <p className="muted">
-              Business sites, e-commerce stores, custom portfolios, or high-impact 3D web experiences — message us directly on WhatsApp to get a free quote and timeline.
-            </p>
-            <div className="wa-perks">
-              <span className="chip">Custom Design</span>
-              <span className="chip">Mobile &amp; SEO Ready</span>
-              <span className="chip">Fast Turnaround</span>
-            </div>
-          </div>
+          <span className="mono wa-pill">
+            <span className="wa-dot" /> DIRECT WHATSAPP HOTLINE · FAST REPLY
+          </span>
 
-          <div className="wa-banner-right">
-            <div className="mono muted">[ WHATSAPP_HOTLINE ]</div>
-            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="wa-number" data-cursor="hover">
-              {site.whatsappDisplay}
+          <h2 className="wa-ribbon-title">
+            <Reveal>
+              Want a website built by <em>WebCraft Studio?</em>
+            </Reveal>
+          </h2>
+
+          <p className="wa-ribbon-sub">
+            Business sites, online stores, or custom 3D brand experiences — message us directly on WhatsApp for a free consultation, estimate, and launch timeline.
+          </p>
+
+          <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="wa-ribbon-num" data-cursor="hover">
+            {site.whatsappDisplay}
+          </a>
+
+          <div className="wa-actions" style={{ justifyContent: 'center' }}>
+            <a
+              ref={waBtnRef}
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn wa-btn"
+              data-cursor="hover"
+            >
+              <WhatsAppIcon size={18} /> Chat on WhatsApp Now →
             </a>
-            <div className="wa-actions">
-              <a
-                ref={waBtnRef}
-                href={site.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn wa-btn"
-                data-cursor="hover"
-              >
-                <WhatsAppIcon size={18} /> Chat on WhatsApp →
-              </a>
-              <button type="button" className="btn btn-ghost" onClick={copy} data-cursor="hover">
-                {copied ? '✔ Copied 03487262032' : 'Copy Number'}
-              </button>
-            </div>
+            <button type="button" className="btn btn-ghost" onClick={copy} data-cursor="hover">
+              {copied ? '✔ Copied 03487262032' : 'Copy Number'}
+            </button>
           </div>
         </motion.div>
       </div>

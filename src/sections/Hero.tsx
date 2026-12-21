@@ -1,17 +1,29 @@
-import { motion } from 'motion/react';
+import { lazy, Suspense, useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 import { site } from '../data/site';
 import { useGoTo, useMagnetic } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 
+const HeroCanvas = lazy(() => import('../components/three/HeroCanvas'));
+
 const LINES = ['WEBCRAFT', 'STUDIO'];
 
 export default function Hero({ ready }: { ready: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { margin: '120px 0px' });
   const goTo = useGoTo();
   const workBtnRef = useMagnetic<HTMLButtonElement>(0.28);
   const contactBtnRef = useMagnetic<HTMLButtonElement>(0.28);
 
   return (
-    <section className="hero" aria-label="WebCraft Studio Introduction">
+    <section className="hero" ref={sectionRef} aria-label="WebCraft Studio Introduction">
+      {/* 3D Liquid Core + Particles live ONLY in the Hero */}
+      <div className="hero-canvas" aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroCanvas active={inView} />
+        </Suspense>
+      </div>
+
       {/* HUD Corner Readouts */}
       <div className="hero-hud tl mono">[ AGENCY / EST. {new Date().getFullYear()} ]</div>
       <div className="hero-hud tr mono">

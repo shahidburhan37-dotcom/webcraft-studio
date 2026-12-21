@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react';
 import { site } from '../data/site';
 import { useMagnetic } from '../lib/hooks';
-import { SectionHead } from '../components/ui';
 
-const TYPES = ['Portfolio / Marketing', 'Full-Stack Web App', 'E-Commerce', 'Redesign / Speed-up'];
-const BUDGETS = ['< $1k', '$1k – $3k', '$3k – $8k', '$8k+'];
+const TYPES = ['Business Website', 'E-Commerce Store', '3D Brand Experience', 'Redesign / Speed-up'];
+const BUDGETS = ['< $500', '$500 – $1.5k', '$1.5k – $4k', '$4k+'];
 
 function MagneticSocial({ label, href }: { label: string; href: string }) {
   const ref = useMagnetic<HTMLAnchorElement>(0.25);
@@ -16,6 +15,7 @@ function MagneticSocial({ label, href }: { label: string; href: string }) {
   );
 }
 
+/** Unique Section 9: Deep Obsidian Studio Concierge Split with Rounded Glass 4-Step Brief */
 export default function Contact() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
@@ -28,7 +28,6 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Giant kinetic CTA leans subtly toward the cursor
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
   const sx = useSpring(tiltX, { stiffness: 120, damping: 20 });
@@ -66,7 +65,6 @@ export default function Contact() {
         if (!data.success) throw new Error(data.message || 'Submission failed');
         setSent(true);
       } else {
-        // Mailto fallback when no Web3Forms access key is configured yet
         const subject = encodeURIComponent(`WebCraft Studio Inquiry: ${projectType} (${budget})`);
         const body = encodeURIComponent(`Hi ${site.fullName},\n\nName: ${name}\nEmail: ${email}\nType: ${projectType}\nBudget: ${budget}\n\n${message}`);
         window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
@@ -88,13 +86,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="section"
+      className="sec-contact"
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltX.set(nx * 18);
-        tiltY.set(ny * 10);
+        tiltX.set(nx * 14);
+        tiltY.set(ny * 8);
       }}
       onPointerLeave={() => {
         tiltX.set(0);
@@ -102,9 +100,9 @@ export default function Contact() {
       }}
     >
       <div className="container">
-        <SectionHead label="INIT_CONVERSATION" index={8} />
+        <span className="mono signal">07 — START A PROJECT</span>
 
-        <motion.h2 className="contact-big" style={{ x: sx, y: sy }}>
+        <motion.h2 className="contact-big" style={{ x: sx, y: sy, marginTop: '0.8rem' }}>
           <span>Let&apos;s craft</span>
           <span>
             <em>something</em> bold.
@@ -114,8 +112,8 @@ export default function Contact() {
         <div className="contact-grid">
           <div className="contact-info">
             <div>
-              <div className="mono muted" style={{ marginBottom: '0.5rem' }}>
-                [ DIRECT_WHATSAPP ]
+              <div className="mono muted" style={{ marginBottom: '0.4rem' }}>
+                WHATSAPP HOTLINE
               </div>
               <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="contact-email" data-cursor="hover">
                 {site.whatsappDisplay}
@@ -123,22 +121,22 @@ export default function Contact() {
             </div>
 
             <div>
-              <div className="mono muted" style={{ marginBottom: '0.5rem' }}>
-                [ DIRECT_EMAIL ]
+              <div className="mono muted" style={{ marginBottom: '0.4rem' }}>
+                STUDIO EMAIL
               </div>
               <a href={`mailto:${site.email}`} className="contact-email" data-cursor="hover">
                 {site.email}
               </a>
-              <div style={{ marginTop: '0.8rem' }}>
+              <div style={{ marginTop: '0.7rem' }}>
                 <button className="mono signal" onClick={copyEmail} data-cursor="hover">
-                  {copied ? '✔ COPIED TO CLIPBOARD' : '[ COPY EMAIL ]'}
+                  {copied ? '✔ COPIED TO CLIPBOARD' : 'COPY EMAIL →'}
                 </button>
               </div>
             </div>
 
             <div>
-              <div className="mono muted" style={{ marginBottom: '0.8rem' }}>
-                [ SOCIAL_LINKS ]
+              <div className="mono muted" style={{ marginBottom: '0.7rem' }}>
+                CONNECT
               </div>
               <div className="socials">
                 {site.socials.map((s) => (
@@ -146,17 +144,14 @@ export default function Contact() {
                 ))}
               </div>
             </div>
-
-            <p className="muted" style={{ maxWidth: '28rem' }}>
-              Have a business website, online store, or 3D redesign in mind? Fill out the quick 4-step brief or message us on WhatsApp — our team replies within 24 hours.
-            </p>
           </div>
 
-          {/* 4-step inline contact widget (Zac-inspired) */}
-          <div className="hud form">
-            <span className="hud-label mono" style={{ paddingLeft: 0 }}>
-              [ PROJECT_BRIEF / 0{step + 1} OF 04 ]
-            </span>
+          {/* Rounded Glass Concierge Brief Card (distinct from all other sections) */}
+          <div className="concierge-card">
+            <div className="concierge-top mono">
+              <span className="signal">PROJECT BRIEF</span>
+              <span className="muted">STEP 0{step + 1} / 04</span>
+            </div>
 
             <div className="form-steps" aria-hidden="true">
               {[0, 1, 2, 3].map((i) => (
@@ -167,7 +162,7 @@ export default function Contact() {
             {sent ? (
               <div className="form-done">
                 <h3>
-                  Message <span className="signal">ready.</span>
+                  Brief <span className="signal">ready.</span>
                 </h3>
                 <p className="muted" style={{ marginBottom: '1.5rem' }}>
                   {site.web3formsKey
@@ -187,6 +182,8 @@ export default function Contact() {
               </div>
             ) : (
               <form
+                className="form"
+                style={{ padding: 0 }}
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (step < 3) next();
@@ -252,7 +249,7 @@ export default function Contact() {
                       ← Back
                     </button>
                   ) : (
-                    <span className="mono muted">STEP 1/4</span>
+                    <span className="mono muted">QUICK BRIEF</span>
                   )}
                   {step < 3 ? (
                     <button type="submit" className="btn btn-signal" data-cursor="hover">

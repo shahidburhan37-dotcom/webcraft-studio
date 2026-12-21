@@ -1,16 +1,17 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring } from 'motion/react';
+import { motion, useInView, useScroll } from 'motion/react';
 import { projects, type ProjectWithImages } from '../data/projects';
-import { useIsMobile, useIsTouch, useReducedMotion } from '../lib/hooks';
-import { BrowserFrame, ProjectArt, Reveal, SectionHead } from '../components/ui';
+import { useIsMobile, useReducedMotion } from '../lib/hooks';
+import { studioAudio } from '../lib/audio';
+import { BrowserFrame, Reveal } from '../components/ui';
 
 const ProjectBurst = lazy(() => import('../components/three/ProjectBurst'));
 
+/** Unique Section 4: 3D Curved Mirror-Floor Starburst + Alternating Full-Width Editorial Case-Study Rows */
 export default function Work() {
   const nav = useNavigate();
   const isMobile = useIsMobile();
-  const isTouch = useIsTouch();
   const reduced = useReducedMotion();
 
   const burstRef = useRef<HTMLDivElement>(null);
@@ -21,18 +22,11 @@ export default function Work() {
   });
 
   const [burstHover, setBurstHover] = useState<ProjectWithImages | null>(null);
-  const [rowHover, setRowHover] = useState<ProjectWithImages | null>(null);
-
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 800, damping: 38, mass: 0.25 });
-  const sy = useSpring(py, { stiffness: 800, damping: 38, mass: 0.25 });
-
   const show3DBurst = !reduced;
 
   return (
-    <section id="work" className="section" style={{ paddingTop: 0 }}>
-      {/* TITARVL-inspired sticky 3D starburst on desktop */}
+    <section id="work" className="sec-work">
+      {/* 3D Curved Cinema Starburst + Dark Mirror Floor */}
       {show3DBurst ? (
         <div className="burst-wrap" ref={burstRef}>
           <div className="burst-sticky">
@@ -42,7 +36,10 @@ export default function Work() {
                 active={burstInView}
                 isMobile={isMobile}
                 scrollProgress={scrollYProgress}
-                onSelect={(slug) => nav(`/work/${slug}`)}
+                onSelect={(slug) => {
+                  studioAudio.playTick();
+                  nav(`/work/${slug}`);
+                }}
                 onHoverProject={setBurstHover}
               />
             </Suspense>
@@ -50,7 +47,7 @@ export default function Work() {
             <div className="burst-hud">
               <div className="row">
                 <div>
-                  <span className="mono signal">[ SELECTED_WORK / 003 ]</span>
+                  <span className="mono signal">03 — SELECTED CLIENT WORK</span>
                   <h2>
                     Websites <em>shipped</em>
                   </h2>
@@ -62,15 +59,15 @@ export default function Work() {
                 </div>
               </div>
               <div className="row mono burst-hint">
-                <span>[ 3D_ARCHIVE ]</span>
-                <span>SCROLL TO EXPLODE ↓</span>
+                <span>[ 3D_GALLERY ]</span>
+                <span>SCROLL TO EXPLORE ↓</span>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="container" style={{ paddingTop: 'clamp(4rem, 10vw, 7rem)' }}>
-          <SectionHead label="SELECTED_WORK" index={3} />
+        <div className="container" style={{ paddingTop: '4rem' }}>
+          <span className="mono signal">03 — SELECTED CLIENT WORK</span>
           <h2 className="sec-title">
             <Reveal>
               Websites <em>shipped</em>
@@ -79,114 +76,66 @@ export default function Work() {
         </div>
       )}
 
-      {/* Featured Visual Showcase Cards (crisp hero screenshots only) */}
-      <div className="container" style={{ paddingTop: show3DBurst ? 'clamp(3rem, 6vw, 5rem)' : '0.5rem' }}>
-        <div className="sec-head">
-          <span className="mono">[ FEATURED_PROJECTS ]</span>
-        </div>
-
-        <div className="work-showcase">
-          {projects.map((p, i) => (
+      {/* Alternating Full-Width Editorial Project Showcases (Zig-Zag Cinema Rows) */}
+      <div className="container zig-list">
+        {projects.map((p, i) => {
+          const reversed = i % 2 === 1;
+          return (
             <motion.article
               key={p.slug}
-              className="hud showcase-card"
-              initial={{ opacity: 0, y: 24 }}
+              className={`zig-row ${reversed ? 'is-rev' : ''}`}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-8% 0px' }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.7 }}
             >
-              <Link to={`/work/${p.slug}`} className="card" data-cursor-label="INSPECT">
+              <Link
+                to={`/work/${p.slug}`}
+                className="zig-media"
+                data-cursor-label="INSPECT"
+                onClick={() => studioAudio.playTick()}
+              >
                 <BrowserFrame project={p} />
               </Link>
-              <div className="showcase-body">
-                <div className="showcase-top">
-                  <Link to={`/work/${p.slug}`} data-cursor="hover">
-                    <span className="mono signal">0{i + 1} · {p.year}</span>
-                    <h3>{p.title}</h3>
-                  </Link>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost showcase-live" data-cursor="hover">
-                    Live ↗
-                  </a>
+
+              <div className="zig-info">
+                <div className="zig-num">0{i + 1}</div>
+                <div className="mono signal">
+                  {p.role.toUpperCase()} · {p.year}
                 </div>
-                <p className="muted" style={{ fontSize: '0.94rem' }}>
-                  {p.summary}
-                </p>
-                <div className="showcase-tags">
+                <h3>{p.title}</h3>
+                <p className="muted">{p.summary}</p>
+                <div className="zig-tags">
                   {p.tech.map((t) => (
                     <span className="chip" key={t}>
                       {t}
                     </span>
                   ))}
                 </div>
+                <div className="zig-actions">
+                  <Link
+                    to={`/work/${p.slug}`}
+                    className="btn btn-signal"
+                    data-cursor="hover"
+                    onClick={() => studioAudio.playTick()}
+                  >
+                    Case Study →
+                  </Link>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost"
+                    data-cursor="hover"
+                  >
+                    Live Website ↗
+                  </a>
+                </div>
               </div>
             </motion.article>
-          ))}
-        </div>
+          );
+        })}
       </div>
-
-      {/* Indexed project list with floating live video/screenshot preview */}
-      <div
-        className="container"
-        style={{ paddingTop: 'clamp(3rem, 6vw, 5rem)' }}
-        onPointerMove={(e) => {
-          if (isTouch) return;
-          px.set(e.clientX + 28);
-          py.set(e.clientY - 120);
-        }}
-      >
-        <div className="sec-head">
-          <span className="mono">[ INDEX / ALL PROJECTS ]</span>
-        </div>
-
-        <div className="work-list">
-          {projects.map((p, i) => (
-            <Link
-              to={`/work/${p.slug}`}
-              className="work-row"
-              key={p.slug}
-              data-cursor-label="VIEW"
-              onPointerEnter={() => !isTouch && setRowHover(p)}
-              onPointerLeave={() => setRowHover(null)}
-            >
-              <span className="mono muted">0{i + 1}</span>
-              <div>
-                <h3>{p.title}</h3>
-                <p className="muted" style={{ fontSize: '0.92rem', marginTop: '0.2rem' }}>
-                  {p.summary}
-                </p>
-              </div>
-              <div className="tags">
-                {p.tech.map((t) => (
-                  <span className="chip" key={t}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <span className="mono muted yr">{p.year} ↗</span>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Floating spring preview card (crisp hero screenshot only) */}
-      <AnimatePresence>
-        {rowHover && !isTouch && (
-          <motion.div
-            className="work-preview"
-            style={{ x: sx, y: sy }}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.92 }}
-            transition={{ duration: 0.16 }}
-          >
-            {rowHover.image ? (
-              <img src={rowHover.image} alt="" />
-            ) : (
-              <ProjectArt project={rowHover} />
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

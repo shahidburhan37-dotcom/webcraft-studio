@@ -1,48 +1,58 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { experience } from '../data/site';
-import { Reveal, SectionHead } from '../components/ui';
+import { Reveal } from '../components/ui';
 
+/** Unique Section 6: 4-Column Horizontal Architectural Blueprint Stepper */
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 80%', 'end 60%'],
+    offset: ['start 85%', 'end 60%'],
   });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
 
   return (
-    <section id="experience" className="section">
+    <section id="experience" className="sec-process" ref={ref}>
       <div className="container">
-        <SectionHead label="OUR_PROCESS" index={5} />
-        <h2 className="sec-title">
-          <Reveal>
-            How we <em>build</em>
-          </Reveal>
-        </h2>
-
-        <div className="log" ref={ref}>
-          <div className="log-rail" aria-hidden="true">
-            <motion.i style={{ scaleY }} />
+        <div className="proc-head">
+          <div>
+            <span className="mono signal">04 — OUR PROCESS</span>
+            <h2 className="sec-title" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
+              <Reveal>
+                From idea to <em>launch</em>
+              </Reveal>
+            </h2>
           </div>
+          <p className="muted proc-sub">A fast, transparent 4-phase workflow designed to take your brand online without agency bloat.</p>
+        </div>
 
+        {/* Horizontal Animated Gold Blueprint Line */}
+        <div className="proc-rail" aria-hidden="true">
+          <motion.i style={{ scaleX }} />
+        </div>
+
+        <div className="proc-grid">
           {experience.map((item, idx) => (
-            <motion.div
-              className="log-item"
-              key={`${item.date}-${item.role}`}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-10% 0px' }}
-              transition={{ duration: 0.6, delay: idx * 0.06 }}
+            <motion.article
+              className="proc-step"
+              key={item.role}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.08 }}
             >
-              <div className="date">[{item.date}]</div>
-              <div>
-                <h3>
-                  {item.role} <span>@ {item.company}</span>
-                </h3>
-                <p>{item.note}</p>
+              <div className="proc-ghost" aria-hidden="true">
+                0{idx + 1}
               </div>
-            </motion.div>
+              <div className="proc-top">
+                <span className="proc-dot" />
+                <span className="mono signal">{item.date}</span>
+                <span className="mono muted">· {item.company}</span>
+              </div>
+              <h3>{item.role}</h3>
+              <p className="muted">{item.note}</p>
+            </motion.article>
           ))}
         </div>
       </div>
