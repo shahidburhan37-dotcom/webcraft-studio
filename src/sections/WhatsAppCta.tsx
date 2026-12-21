@@ -4,8 +4,9 @@ import { site } from '../data/site';
 import { useMagnetic, useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
 import { WhatsAppIcon } from '../components/WhatsAppFloat';
+import Tilt3D from '../components/Tilt3D';
 
-/** Effect 5: Circular Iris Aperture Burst (expands from glowing center circle + watermark glides horizontally) */
+/** Section 5: Solid 3D Extruded WhatsApp Poster Block (Zero Gradients!) + Circular Iris Burst */
 export default function WhatsAppCta() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -20,7 +21,6 @@ export default function WhatsAppCta() {
   const clipPath = useTransform(smooth, [0, 1], ['circle(16% at 50% 50%)', 'circle(100% at 50% 50%)']);
   const innerScale = useTransform(smooth, [0, 1], [0.85, 1]);
 
-  // Continuous horizontal parallax drift for giant phone watermark across full viewport passage
   const { scrollYProgress: fullPass } = useScroll({
     target: wrapRef,
     offset: ['start end', 'end start'],
@@ -34,7 +34,7 @@ export default function WhatsAppCta() {
   };
 
   return (
-    <div ref={wrapRef} style={{ background: '#05060a' }}>
+    <div ref={wrapRef} style={{ background: '#050608' }}>
       <motion.section
         id="hire"
         className="sec-wa-ribbon"
@@ -45,43 +45,44 @@ export default function WhatsAppCta() {
         </motion.div>
 
         <div className="container">
-          <motion.div
-            className="wa-ribbon-inner"
-            style={reduced ? undefined : { scale: innerScale, willChange: 'transform' }}
-          >
-            <span className="mono wa-pill">
-              <span className="wa-dot" /> DIRECT WHATSAPP HOTLINE · FAST REPLY
-            </span>
+          <motion.div style={reduced ? undefined : { scale: innerScale, willChange: 'transform' }}>
+            <Tilt3D className="wa-slab-3d" maxTilt={6}>
+              <div className="wa-ribbon-inner pop-z">
+                <span className="mono wa-pill">
+                  <span className="wa-dot" /> DIRECT WHATSAPP HOTLINE · FAST REPLY
+                </span>
 
-            <h2 className="wa-ribbon-title">
-              <Reveal>
-                Want a website built by <em>WebCraft Studio?</em>
-              </Reveal>
-            </h2>
+                <h2 className="wa-ribbon-title">
+                  <Reveal>
+                    Want a website built by <em>WebCraft Studio?</em>
+                  </Reveal>
+                </h2>
 
-            <p className="wa-ribbon-sub">
-              Business sites, online stores, or custom 3D brand experiences — message us directly on WhatsApp for a free consultation, estimate, and launch timeline.
-            </p>
+                <p className="wa-ribbon-sub">
+                  Business sites, online stores, or custom 3D brand experiences — message us directly on WhatsApp for a free consultation, estimate, and launch timeline.
+                </p>
 
-            <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="wa-ribbon-num" data-cursor="hover">
-              {site.whatsappDisplay}
-            </a>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="wa-ribbon-num" data-cursor="hover">
+                  {site.whatsappDisplay}
+                </a>
 
-            <div className="wa-actions" style={{ justifyContent: 'center' }}>
-              <a
-                ref={waBtnRef}
-                href={site.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn wa-btn"
-                data-cursor="hover"
-              >
-                <WhatsAppIcon size={18} /> Chat on WhatsApp Now →
-              </a>
-              <button type="button" className="btn btn-ghost" onClick={copy} data-cursor="hover">
-                {copied ? '✔ Copied 03487262032' : 'Copy Number'}
-              </button>
-            </div>
+                <div className="wa-actions" style={{ justifyContent: 'center' }}>
+                  <a
+                    ref={waBtnRef}
+                    href={site.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn wa-btn"
+                    data-cursor="hover"
+                  >
+                    <WhatsAppIcon size={18} /> Chat on WhatsApp Now →
+                  </a>
+                  <button type="button" className="btn btn-ghost" onClick={copy} data-cursor="hover">
+                    {copied ? '✔ Copied 03487262032' : 'Copy Number'}
+                  </button>
+                </div>
+              </div>
+            </Tilt3D>
           </motion.div>
         </div>
       </motion.section>

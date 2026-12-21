@@ -51,14 +51,8 @@ export function Reveal({
 
 /** Generated cover art for projects that have no screenshot yet. */
 export function ProjectArt({ project, className = '' }: { project: ProjectWithImages; className?: string }) {
-  const h = project.hue ?? 80;
   return (
-    <div
-      className={`ph ${className}`}
-      style={{
-        background: `radial-gradient(circle at 75% 20%, hsl(${h} 90% 60% / .55), transparent 55%), radial-gradient(circle at 10% 90%, hsl(${(h + 120) % 360} 80% 55% / .35), transparent 50%), #111114`,
-      }}
-    >
+    <div className={`ph ${className}`} style={{ background: '#101218' }}>
       <span>{project.title}</span>
     </div>
   );

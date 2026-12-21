@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { lazy, Suspense, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
 import { useMagnetic, useReducedMotion } from '../lib/hooks';
+
+const ContactGlobe3D = lazy(() => import('../components/three/ContactGlobe3D'));
 
 const TYPES = ['Business Website', 'E-Commerce Store', '3D Brand Experience', 'Redesign / Speed-up'];
 const BUDGETS = ['< $500', '$500 – $1.5k', '$1.5k – $4k', '$4k+'];
@@ -15,9 +17,10 @@ function MagneticSocial({ label, href }: { label: string; href: string }) {
   );
 }
 
-/** Effect 9: Opposing Kinetic Split-Headline + 3D Concierge Card Rise on Scroll */
+/** Section 9: Deep Solid Obsidian Concierge + Interactive 3D Dotted Globe + 3D Pop-Up Brief */
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
+  const globeVisible = useInView(sectionRef, { margin: '200px 0px' });
   const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
@@ -30,7 +33,6 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Scroll-driven opposing headline convergence + 3D tilt-up concierge card
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'start 32%'],
@@ -128,38 +130,40 @@ export default function Contact() {
 
         <div className="contact-grid" style={{ perspective: '1200px' }}>
           <div className="contact-info">
-            <div>
-              <div className="mono muted" style={{ marginBottom: '0.4rem' }}>
-                WHATSAPP HOTLINE
+            {/* Interactive 3D Dotted Studio Globe */}
+            <Suspense fallback={<div className="globe-box" />}>
+              <ContactGlobe3D active={globeVisible} />
+            </Suspense>
+
+            <div className="contact-direct">
+              <div>
+                <div className="mono muted" style={{ marginBottom: '0.35rem' }}>
+                  WHATSAPP HOTLINE
+                </div>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="contact-email" data-cursor="hover">
+                  {site.whatsappDisplay}
+                </a>
               </div>
-              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="contact-email" data-cursor="hover">
-                {site.whatsappDisplay}
-              </a>
+
+              <div>
+                <div className="mono muted" style={{ marginBottom: '0.35rem' }}>
+                  STUDIO EMAIL
+                </div>
+                <a href={`mailto:${site.email}`} className="contact-email" data-cursor="hover">
+                  {site.email}
+                </a>
+                <div style={{ marginTop: '0.6rem' }}>
+                  <button className="mono signal" onClick={copyEmail} data-cursor="hover">
+                    {copied ? '✔ COPIED TO CLIPBOARD' : 'COPY EMAIL →'}
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <div className="mono muted" style={{ marginBottom: '0.4rem' }}>
-                STUDIO EMAIL
-              </div>
-              <a href={`mailto:${site.email}`} className="contact-email" data-cursor="hover">
-                {site.email}
-              </a>
-              <div style={{ marginTop: '0.7rem' }}>
-                <button className="mono signal" onClick={copyEmail} data-cursor="hover">
-                  {copied ? '✔ COPIED TO CLIPBOARD' : 'COPY EMAIL →'}
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <div className="mono muted" style={{ marginBottom: '0.7rem' }}>
-                CONNECT
-              </div>
-              <div className="socials">
-                {site.socials.map((s) => (
-                  <MagneticSocial key={s.label} label={s.label} href={s.href} />
-                ))}
-              </div>
+            <div className="socials">
+              {site.socials.map((s) => (
+                <MagneticSocial key={s.label} label={s.label} href={s.href} />
+              ))}
             </div>
           </div>
 

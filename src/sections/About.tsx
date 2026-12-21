@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
 import { useClock, useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
+import Tilt3D from '../components/Tilt3D';
+
+const StudioCube3D = lazy(() => import('../components/three/StudioCube3D'));
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,9 +36,10 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-/** Effect 2: Opposing Split-Doors Glide (Left enters from -X, Right enters from +X on scroll) */
+/** Section 2: Editorial Manifesto + Interactive 3D Double-Cube Relic + 3D Pop-Out Metrics */
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
+  const cubeVisible = useInView(sectionRef, { margin: '200px 0px' });
   const reduced = useReducedMotion();
   const time = useClock(site.timezone);
 
@@ -72,14 +76,39 @@ export default function About() {
               <Reveal delay={0.21}>landmarks.</Reveal>
             </h2>
             <p className="ed-lead">{site.bio}</p>
+
+            {/* 3D Extruded Pop-Out Stat Slabs */}
+            <div className="ed-stats-3d">
+              {site.stats.map((st, idx) => (
+                <motion.div
+                  key={st.label}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22, delay: idx * 0.08 }}
+                >
+                  <Tilt3D className="slab-3d ed-stat-card" maxTilt={11}>
+                    <div className="pop-z">
+                      <Counter value={st.value} suffix={st.suffix} />
+                      <div className="mono muted">{st.label}</div>
+                    </div>
+                  </Tilt3D>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
             className="ed-right"
             style={reduced ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
           >
-            <div className="ed-badge">
-              <div className="ed-badge-top">
+            {/* Interactive 3D Double-Cube Architectural Relic */}
+            <Suspense fallback={<div className="cube-stage" />}>
+              <StudioCube3D active={cubeVisible} />
+            </Suspense>
+
+            <Tilt3D className="ed-badge" maxTilt={7}>
+              <div className="ed-badge-top pop-z">
                 <div className="ed-monogram">{site.monogram}.</div>
                 <div>
                   <div className="mono signal">OFFICIAL AGENCY</div>
@@ -93,23 +122,7 @@ export default function About() {
                 <span className="mono muted">CURRENTLY CRAFTING</span>
                 <span>{site.currentlyBuilding}</span>
               </div>
-            </div>
-
-            <div className="ed-stats">
-              {site.stats.map((st, idx) => (
-                <motion.div
-                  className="ed-stat"
-                  key={st.label}
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 22, delay: idx * 0.08 }}
-                >
-                  <Counter value={st.value} suffix={st.suffix} />
-                  <div className="mono muted">{st.label}</div>
-                </motion.div>
-              ))}
-            </div>
+            </Tilt3D>
           </motion.div>
         </div>
       </div>

@@ -4,8 +4,9 @@ import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { posts } from '../lib/blog';
 import { useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
+import Tilt3D from '../components/Tilt3D';
 
-/** Effect 8: Curtain Wipe Sweep (Featured story wipes open bottom-to-top while side cards pop in at a spring angle) */
+/** Section 8: Magazine Editorial Grid with 3D Pop-Out Cards & Curtain Wipe */
 export default function BlogPreview() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -41,17 +42,19 @@ export default function BlogPreview() {
             <motion.div
               style={reduced ? undefined : { clipPath: wipeClip, y: featY, willChange: 'clip-path, transform' }}
             >
-              <Link to={`/blog/${featured.slug}`} className="jrn-feat" data-cursor-label="READ">
-                <div className="jrn-meta mono">
-                  <span className="signal">FEATURED ARTICLE</span>
-                  <span className="muted">
-                    {featured.minutes} MIN · {featured.date}
-                  </span>
-                </div>
-                <h3>{featured.title}</h3>
-                <p className="muted">{featured.summary}</p>
-                <span className="mono signal jrn-link">READ FULL STORY →</span>
-              </Link>
+              <Tilt3D className="slab-3d jrn-feat" maxTilt={7}>
+                <Link to={`/blog/${featured.slug}`} className="jrn-inner pop-z" data-cursor-label="READ">
+                  <div className="jrn-meta mono">
+                    <span className="signal">FEATURED ARTICLE</span>
+                    <span className="muted">
+                      {featured.minutes} MIN · {featured.date}
+                    </span>
+                  </div>
+                  <h3>{featured.title}</h3>
+                  <p className="muted">{featured.summary}</p>
+                  <span className="mono signal jrn-link">READ FULL STORY →</span>
+                </Link>
+              </Tilt3D>
             </motion.div>
           )}
 
@@ -64,16 +67,18 @@ export default function BlogPreview() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.12 + i * 0.14 }}
               >
-                <Link to={`/blog/${post.slug}`} className="jrn-card" data-cursor-label="READ">
-                  <div className="jrn-meta mono">
-                    <span className="signal">0{i + 2}</span>
-                    <span className="muted">
-                      {post.minutes} MIN · {post.date}
-                    </span>
-                  </div>
-                  <h3>{post.title}</h3>
-                  <p className="muted">{post.summary}</p>
-                </Link>
+                <Tilt3D className="slab-3d jrn-card" maxTilt={8}>
+                  <Link to={`/blog/${post.slug}`} className="jrn-inner pop-z" data-cursor-label="READ">
+                    <div className="jrn-meta mono">
+                      <span className="signal">0{i + 2}</span>
+                      <span className="muted">
+                        {post.minutes} MIN · {post.date}
+                      </span>
+                    </div>
+                    <h3>{post.title}</h3>
+                    <p className="muted">{post.summary}</p>
+                  </Link>
+                </Tilt3D>
               </motion.div>
             ))}
           </div>

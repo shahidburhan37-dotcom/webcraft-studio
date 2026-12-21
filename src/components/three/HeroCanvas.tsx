@@ -364,17 +364,7 @@ function HeroCore({ count, isMobile }: { count: number; isMobile: boolean }) {
 }
 
 function StaticFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        background:
-          'radial-gradient(circle at 50% 48%, rgba(245,185,66,0.18) 0%, rgba(56,189,248,0.09) 34%, transparent 64%)',
-      }}
-    />
-  );
+  return <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#050608' }} />;
 }
 
 export default function HeroCanvas({ active }: { active: boolean }) {

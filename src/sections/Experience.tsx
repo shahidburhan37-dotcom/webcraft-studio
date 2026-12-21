@@ -3,8 +3,9 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { experience } from '../data/site';
 import { useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
+import Tilt3D from '../components/Tilt3D';
 
-/** Effect 6: 3D Floor Flip-Up Blueprint Cascade (cards hinge upward out of 3D floor as blueprint line draws) */
+/** Section 6: 3D Floor Flip-Up Blueprint Cascade with Interactive 3D Pop-Out Cards */
 export default function Experience() {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -35,8 +36,7 @@ export default function Experience() {
 
         <div className="proc-grid" style={{ perspective: '1100px' }}>
           {experience.map((item, idx) => (
-            <motion.article
-              className="proc-step"
+            <motion.div
               key={item.role}
               initial={reduced ? undefined : { opacity: 0, rotateX: 44, y: 70, scale: 0.92 }}
               whileInView={reduced ? undefined : { opacity: 1, rotateX: 0, y: 0, scale: 1 }}
@@ -44,17 +44,21 @@ export default function Experience() {
               transition={{ type: 'spring', stiffness: 130, damping: 20, delay: idx * 0.11 }}
               style={{ transformOrigin: 'center bottom', willChange: 'transform, opacity' }}
             >
-              <div className="proc-ghost" aria-hidden="true">
-                0{idx + 1}
-              </div>
-              <div className="proc-top">
-                <span className="proc-dot" />
-                <span className="mono signal">{item.date}</span>
-                <span className="mono muted">· {item.company}</span>
-              </div>
-              <h3>{item.role}</h3>
-              <p className="muted">{item.note}</p>
-            </motion.article>
+              <Tilt3D className="slab-3d proc-step" maxTilt={10}>
+                <div className="proc-ghost" aria-hidden="true">
+                  0{idx + 1}
+                </div>
+                <div className="pop-z">
+                  <div className="proc-top">
+                    <span className="proc-dot" />
+                    <span className="mono signal">{item.date}</span>
+                    <span className="mono muted">· {item.company}</span>
+                  </div>
+                  <h3>{item.role}</h3>
+                  <p className="muted">{item.note}</p>
+                </div>
+              </Tilt3D>
+            </motion.div>
           ))}
         </div>
       </div>

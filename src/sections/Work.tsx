@@ -5,6 +5,7 @@ import { projects, type ProjectWithImages } from '../data/projects';
 import { useIsMobile, useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 import { BrowserFrame, Reveal } from '../components/ui';
+import Tilt3D from '../components/Tilt3D';
 
 const ProjectBurst = lazy(() => import('../components/three/ProjectBurst'));
 
@@ -45,14 +46,16 @@ function PerspectiveProjectRow({ project, index }: { project: ProjectWithImages;
                 }
           }
         >
-          <Link
-            to={`/work/${project.slug}`}
-            data-cursor-label="INSPECT"
-            onClick={() => studioAudio.playTick()}
-            style={{ display: 'block' }}
-          >
-            <BrowserFrame project={project} />
-          </Link>
+          <Tilt3D maxTilt={7}>
+            <Link
+              to={`/work/${project.slug}`}
+              data-cursor-label="INSPECT"
+              onClick={() => studioAudio.playTick()}
+              style={{ display: 'block' }}
+            >
+              <BrowserFrame project={project} />
+            </Link>
+          </Tilt3D>
         </motion.div>
 
         <motion.div
