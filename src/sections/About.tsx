@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
 import { useClock, useIsMobile, useReducedMotion } from '../lib/hooks';
-import { studioAudio } from '../lib/audio';
 import { Reveal } from '../components/ui';
 import Tilt3D from '../components/Tilt3D';
+import StudioShowcase from '../components/StudioShowcase';
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,64 +35,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-function StudioVideoReel({ active, reduced }: { active: boolean; reduced: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(reduced);
-
-  useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (active && !paused && !reduced) {
-      el.play().catch(() => {});
-    } else {
-      el.pause();
-    }
-  }, [active, paused, reduced]);
-
-  const toggle = () => {
-    studioAudio.playTick();
-    setPaused((p) => !p);
-  };
-
-  return (
-    <div className="studio-video-stage">
-      <video
-        ref={videoRef}
-        className="studio-video-el"
-        src="/video/studio-reel.mp4"
-        poster="/video/studio-reel-poster.jpg"
-        autoPlay={!reduced}
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        aria-label="WebCraft Studio visual atmosphere showreel"
-      />
-      <div className="studio-video-vignette" aria-hidden="true" />
-      <div className="studio-video-hud">
-        <span className="studio-video-pill mono">
-          <span className={`studio-video-dot ${paused ? 'is-paused' : ''}`} />
-          STUDIO REEL
-        </span>
-        <button
-          type="button"
-          className="studio-video-toggle mono"
-          onClick={toggle}
-          aria-label={paused ? 'Play studio reel video' : 'Pause studio reel video'}
-          data-cursor="hover"
-        >
-          {paused ? '▶ PLAY' : '❚❚ PAUSE'}
-        </button>
-      </div>
-      <div className="studio-video-foot">
-        <span className="mono signal">MOTION &amp; CRAFT</span>
-        <span className="mono muted">OBS // GOLD · 60FPS</span>
-      </div>
-    </div>
-  );
-}
-
-/** Section 2: Editorial Manifesto + Studio Video Showcase + 3D Pop-Out Metrics */
+/** Section 2: Editorial Manifesto + Interactive Studio Showcase Lab + 3D Pop-Out Metrics */
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoVisible = useInView(sectionRef, { margin: '180px 0px' });
@@ -160,8 +103,8 @@ export default function About() {
             className="ed-right"
             style={skipShift ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
           >
-            {/* Ambient Dark-Gold Studio Video Showcase */}
-            <StudioVideoReel active={videoVisible} reduced={reduced} />
+            {/* Interactive 5-Mode Studio Showcase Lab */}
+            <StudioShowcase active={videoVisible} reduced={reduced} />
 
             <Tilt3D className="ed-badge" maxTilt={7}>
               <div className="ed-badge-top pop-z">
