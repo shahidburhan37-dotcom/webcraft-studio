@@ -10,7 +10,7 @@ type Line = { kind: 'in' | 'out'; text: string };
 
 const HELP = `available commands:
   help        show this list
-  about       who is WebCraft Studio?
+  about       who is Harborfold Studio?
   projects    list client work
   open <n>    open project n
   services    what we build
@@ -23,7 +23,7 @@ const HELP = `available commands:
 export default function Terminal({ onClose }: { onClose: () => void }) {
   const nav = useNavigate();
   const goTo = useGoTo();
-  const [lines, setLines] = useState<Line[]>([{ kind: 'out', text: `webcraft.studio terminal v2.0 — type "help" to begin.` }]);
+  const [lines, setLines] = useState<Line[]>([{ kind: 'out', text: `harborfold.studio terminal v2.0 — type "help" to begin.` }]);
   const [value, setValue] = useState('');
   const [hist, setHist] = useState<string[]>([]);
   const [hi, setHi] = useState(-1);
@@ -79,10 +79,10 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
       case 'sudo':
         if (args.join(' ').includes('hire'))
           return (
-            out('✔ permission granted. welcome to WebCraft Studio.\n→ redirecting you to start your project…'),
+            out('✔ permission granted. welcome to Harborfold Studio.\n→ redirecting you to start your project…'),
             setTimeout(() => (onClose(), goTo('contact')), 1200)
           );
-        return out('nice try. (hint: sudo hire webcraft)');
+        return out('nice try. (hint: sudo hire harborfold)');
       case 'ls':
         return out('work/  studio.txt  blog/  whatsapp.sh  secrets/');
       default:
@@ -94,7 +94,7 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
     <motion.div
       className="term"
       role="dialog"
-      aria-label="WebCraft Studio Terminal"
+      aria-label="Harborfold Studio Terminal"
       initial={{ y: 30, opacity: 0, scale: 0.97 }}
       animate={{ y: 0, opacity: 1, scale: 1 }}
       exit={{ y: 20, opacity: 0, scale: 0.97 }}
@@ -107,7 +107,7 @@ export default function Terminal({ onClose }: { onClose: () => void }) {
           <i />
           <i />
         </div>
-        <span>guest@webcraft.studio: ~</span>
+        <span>guest@harborfold.studio: ~</span>
         <button onClick={onClose} aria-label="Close terminal">
           ✕
         </button>

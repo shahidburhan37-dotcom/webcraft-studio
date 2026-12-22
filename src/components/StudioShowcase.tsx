@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { studioAudio } from '../lib/audio';
 
 const GAUGES = {
-  webcraft: [
+  harborfold: [
     { label: 'PERFORMANCE', score: 99, color: '#f2b63d' },
     { label: 'SEO RANK', score: 100, color: '#f2b63d' },
     { label: 'ACCESSIBILITY', score: 98, color: '#f2b63d' },
@@ -18,7 +18,7 @@ const GAUGES = {
 } as const;
 
 export default function StudioShowcase() {
-  const [preset, setPreset] = useState<'webcraft' | 'template'>('webcraft');
+  const [preset, setPreset] = useState<'harborfold' | 'template'>('harborfold');
   const items = GAUGES[preset];
   const radius = 32;
   const circ = 2 * Math.PI * radius;
@@ -34,15 +34,15 @@ export default function StudioShowcase() {
           <button
             type="button"
             role="tab"
-            aria-selected={preset === 'webcraft'}
-            className={`mono ${preset === 'webcraft' ? 'on' : ''}`}
+            aria-selected={preset === 'harborfold'}
+            className={`mono ${preset === 'harborfold' ? 'on' : ''}`}
             onClick={() => {
               studioAudio.playTick();
-              setPreset('webcraft');
+              setPreset('harborfold');
             }}
             data-cursor="hover"
           >
-            WEBCRAFT
+            HARBORFOLD
           </button>
           <button
             type="button"
@@ -102,18 +102,18 @@ export default function StudioShowcase() {
       <div className="spd-metrics mono">
         <div>
           <span className="muted">FIRST PAINT</span>
-          <strong style={{ color: preset === 'webcraft' ? '#f2b63d' : '#f87171' }}>
-            {preset === 'webcraft' ? '0.6s' : '4.8s'}
+          <strong style={{ color: preset === 'harborfold' ? '#f2b63d' : '#f87171' }}>
+            {preset === 'harborfold' ? '0.6s' : '4.8s'}
           </strong>
         </div>
         <div>
           <span className="muted">ARCHITECTURE</span>
-          <strong>{preset === 'webcraft' ? 'Lean React/Vite' : 'Bloated Plugins'}</strong>
+          <strong>{preset === 'harborfold' ? 'Lean React/Vite' : 'Bloated Plugins'}</strong>
         </div>
         <div>
           <span className="muted">CONVERSION</span>
-          <strong style={{ color: preset === 'webcraft' ? '#f2b63d' : '#b4b8c2' }}>
-            {preset === 'webcraft' ? '+3.2× Leads' : 'High Bounce'}
+          <strong style={{ color: preset === 'harborfold' ? '#f2b63d' : '#b4b8c2' }}>
+            {preset === 'harborfold' ? '+3.2× Leads' : 'High Bounce'}
           </strong>
         </div>
       </div>

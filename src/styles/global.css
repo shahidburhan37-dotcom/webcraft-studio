@@ -21,7 +21,7 @@
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --fs-hero: clamp(2.85rem, 13.8vw, 14.5rem);
+  --fs-hero: clamp(2.55rem, 11.4vw, 11.8rem);
   --fs-h2: clamp(2.25rem, 6.8vw, 5.8rem);
   --fs-h3: clamp(1.35rem, 2.5vw, 2.15rem);
 }

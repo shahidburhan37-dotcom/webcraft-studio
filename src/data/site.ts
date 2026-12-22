@@ -1,15 +1,15 @@
 // ─────────────────────────────────────────────────────────────
-//  EDIT THIS FILE — all WebCraft Studio company info lives here.
+//  EDIT THIS FILE — all Harborfold Studio company info lives here.
 //  Anything marked TODO is a placeholder you can customize anytime.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'WebCraft',
-  fullName: 'WebCraft Studio',
-  monogram: 'WC',
+  name: 'Harborfold',
+  fullName: 'Harborfold Studio',
+  monogram: 'HF',
   role: 'Creative Web & 3D Digital Agency',
   tagline: 'We craft websites that feel alive.',
-  bio: 'WebCraft Studio is a web design and full-stack engineering agency based in Lahore, Pakistan. We build fast, conversion-focused business websites, e-commerce storefronts, and immersive 3D digital experiences that help brands stand out and win clients.',
+  bio: 'Harborfold Studio is a web design and full-stack engineering agency based in Lahore, Pakistan. We build fast, conversion-focused business websites, e-commerce storefronts, and immersive 3D digital experiences that help brands stand out and win clients.',
   location: 'Lahore, Pakistan',
   timezone: 'Asia/Karachi',
   timezoneLabel: 'PKT',
@@ -18,7 +18,7 @@ export const site = {
   whatsappDisplay: '0348 726 2032',
   whatsappNumber: '923487262032',
   whatsappHref:
-    'https://wa.me/923487262032?text=Hi%20WebCraft%20Studio!%20I%20saw%20your%20website%20and%20want%20to%20get%20a%20website%20built.',
+    'https://wa.me/923487262032?text=Hi%20Harborfold%20Studio!%20I%20saw%20your%20website%20and%20want%20to%20get%20a%20website%20built.',
   available: true,
   currentlyBuilding: 'Custom 3D brand sites & high-converting storefronts for Q1 clients',
   // Get a free key at https://web3forms.com — leave empty to fall back to mailto:
@@ -73,7 +73,7 @@ export const skills: { group: string; items: { name: string; years: string }[] }
 ];
 
 export const marquee = [
-  'WEBCRAFT STUDIO',
+  'HARBORFOLD STUDIO',
   'CUSTOM WEBSITES',
   '3D EXPERIENCES',
   'E-COMMERCE',
@@ -113,7 +113,7 @@ export const experience = [
 
 export const testimonials = [
   {
-    quote: 'WebCraft Studio turned our brand into a luxury digital storefront that customers immediately trust. Fast, sharp, and effortless to work with.',
+    quote: 'Harborfold Studio turned our brand into a luxury digital storefront that customers immediately trust. Fast, sharp, and effortless to work with.',
     name: 'NutraNoir Team',
     role: 'Artisanal Chocolate Brand',
   },

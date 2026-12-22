@@ -6,7 +6,7 @@ import { studioAudio } from '../lib/audio';
 
 const HeroCanvas = lazy(() => import('../components/three/HeroCanvas'));
 
-const LINES = ['WEBCRAFT', 'STUDIO'];
+const LINES = ['HARBORFOLD', 'STUDIO'];
 
 export default function Hero({ ready }: { ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,7 +16,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   const contactBtnRef = useMagnetic<HTMLButtonElement>(0.24);
 
   return (
-    <section className="hero" ref={sectionRef} aria-label="WebCraft Studio Introduction">
+    <section className="hero" ref={sectionRef} aria-label="Harborfold Studio Introduction">
       <div style={{ position: 'relative', height: '100%' }}>
         {/* 3D Liquid Core + Particles live ONLY in the Hero */}
         <div className="hero-canvas" aria-hidden="true">
@@ -36,8 +36,8 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <div className="container hero-inner">
-          <h1 className="hero-title" aria-label="WebCraft Studio">
-            <span className="sr-only">WebCraft Studio</span>
+          <h1 className="hero-title" aria-label="Harborfold Studio">
+            <span className="sr-only">Harborfold Studio</span>
             {LINES.map((word, wi) => (
               <span className={`row ${wi === 1 ? 'row-right' : ''}`} key={word} aria-hidden="true">
                 {word.split('').map((ch, ci) => (

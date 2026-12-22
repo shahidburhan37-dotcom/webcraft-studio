@@ -52,7 +52,7 @@ export default function Contact() {
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: site.web3formsKey,
-            subject: `WebCraft Studio inquiry from ${name} (${projectType})`,
+            subject: `Harborfold Studio inquiry from ${name} (${projectType})`,
             name,
             email,
             project_type: projectType,
@@ -64,7 +64,7 @@ export default function Contact() {
         if (!data.success) throw new Error(data.message || 'Submission failed');
         setSent(true);
       } else {
-        const subject = encodeURIComponent(`WebCraft Studio Inquiry: ${projectType} (${budget})`);
+        const subject = encodeURIComponent(`Harborfold Studio Inquiry: ${projectType} (${budget})`);
         const body = encodeURIComponent(`Hi ${site.fullName},\n\nName: ${name}\nEmail: ${email}\nType: ${projectType}\nBudget: ${budget}\n\n${message}`);
         window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
         setSent(true);

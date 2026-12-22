@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://webcraftpk.vercel.app/sitemap.xml
+Sitemap: https://harborfold.vercel.app/sitemap.xml

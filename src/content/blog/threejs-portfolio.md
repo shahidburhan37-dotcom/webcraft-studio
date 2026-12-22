@@ -1,5 +1,5 @@
 ---
-title: Why WebCraft Studio builds interactive 3D websites
+title: Why Harborfold Studio builds interactive 3D websites
 date: 2026-12-01
 summary: How we add Three.js & motion to brand sites without sacrificing speed.
 ---
@@ -16,4 +16,4 @@ Keeping `dpr={[1, 1.5]}` delivers razor-sharp visuals on retina screens at a fra
 
 ## 3. Respect reduced motion
 
-Every WebCraft Studio site honors `prefers-reduced-motion` with a clean, calm fallback.
+Every Harborfold Studio site honors `prefers-reduced-motion` with a clean, calm fallback.
