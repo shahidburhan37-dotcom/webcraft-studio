@@ -35,10 +35,9 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-/** Section 2: Editorial Manifesto + Interactive Studio Showcase Lab + 3D Pop-Out Metrics */
+/** Section 2: Editorial Manifesto + Live Lighthouse Speed Benchmark + 3D Pop-Out Metrics */
 export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoVisible = useInView(sectionRef, { margin: '180px 0px' });
   const reduced = useReducedMotion();
   const isMobile = useIsMobile();
   const skipShift = reduced || isMobile;
@@ -103,8 +102,8 @@ export default function About() {
             className="ed-right"
             style={skipShift ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
           >
-            {/* Interactive 5-Mode Studio Showcase Lab */}
-            <StudioShowcase active={videoVisible} reduced={reduced} />
+            {/* Live Lighthouse Performance Benchmark */}
+            <StudioShowcase />
 
             <Tilt3D className="ed-badge" maxTilt={7}>
               <div className="ed-badge-top pop-z">
