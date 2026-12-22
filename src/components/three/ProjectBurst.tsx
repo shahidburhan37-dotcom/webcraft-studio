@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, type ThreeEvent } from '@react-three/fiber';
-import { MeshReflectorMaterial, Sparkles } from '@react-three/drei';
+import { Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import type { MotionValue } from 'motion/react';
 import type { ProjectWithImages } from '../../data/projects';
@@ -205,7 +205,7 @@ function CurvedCard({ project, index, total, scrollProgress, hoveredIndex, dragS
           return;
         }
         loaded.colorSpace = THREE.SRGBColorSpace;
-        loaded.anisotropy = 4;
+        loaded.anisotropy = 2;
         setTexture((prev) => {
           prev.dispose();
           return loaded;
@@ -274,7 +274,7 @@ function CurvedCard({ project, index, total, scrollProgress, hoveredIndex, dragS
         onSelect(project.slug);
       }}
     >
-      <planeGeometry args={[2.55, 1.6, 28, 12]} />
+      <planeGeometry args={[2.55, 1.6, 14, 6]} />
       <shaderMaterial
         vertexShader={CARD_VERT}
         fragmentShader={CARD_FRAG}
@@ -375,34 +375,23 @@ function BurstRig({
       </group>
 
       {/* Studio cinema atmosphere bokeh motes */}
-      <Sparkles count={50} scale={[9, 4.5, 9]} size={2.4} speed={0.25} opacity={0.5} color="#f5b942" />
-      <Sparkles count={32} scale={[10, 4.5, 10]} size={2.0} speed={0.2} opacity={0.4} color="#38bdf8" />
+      <Sparkles count={isMobile ? 10 : 18} scale={[9, 4.5, 9]} size={2.2} speed={0.22} opacity={0.45} color="#f2b63d" />
+      <Sparkles count={isMobile ? 6 : 12} scale={[10, 4.5, 10]} size={1.8} speed={0.18} opacity={0.32} color="#60a5fa" />
 
       {/* Glowing Cinematic Floor Rings */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.66, 0]}>
-        <ringGeometry args={[2.55, 2.58, 128]} />
-        <meshBasicMaterial color="#f5b942" transparent opacity={0.34} />
+        <ringGeometry args={[2.55, 2.58, 72]} />
+        <meshBasicMaterial color="#f2b63d" transparent opacity={0.34} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.66, 0]}>
-        <ringGeometry args={[3.95, 3.97, 128]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0.22} />
+        <ringGeometry args={[3.95, 3.97, 72]} />
+        <meshBasicMaterial color="#60a5fa" transparent opacity={0.2} />
       </mesh>
 
-      {/* Dark Reflective Obsidian Studio Mirror Floor */}
+      {/* Lightweight Matte Metallic Obsidian Floor (no second-pass reflector overhead) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.68, 0]}>
         <planeGeometry args={[28, 28]} />
-        <MeshReflectorMaterial
-          blur={[320, 120]}
-          resolution={512}
-          mixBlur={0.92}
-          mixStrength={2.0}
-          roughness={0.82}
-          depthScale={0.9}
-          minDepthThreshold={0.4}
-          maxDepthThreshold={1.4}
-          color="#070910"
-          metalness={0.6}
-        />
+        <meshStandardMaterial color="#08090d" roughness={0.62} metalness={0.55} />
       </mesh>
     </>
   );
@@ -451,12 +440,12 @@ export default function ProjectBurst({
     >
       <WebGLBoundary>
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           frameloop={active ? 'always' : 'demand'}
           camera={{ position: [0, 0.72, isMobile ? 8.3 : 6.45], fov: 44 }}
-          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+          gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
         >
-          <fog attach="fog" args={['#05060a', 9, 24]} />
+          <fog attach="fog" args={['#070709', 9, 24]} />
           <ambientLight intensity={0.85} />
           <pointLight position={[5, 6, 5]} intensity={1.3} color="#f5b942" />
           <pointLight position={[-5, 3, -4]} intensity={1.0} color="#38bdf8" />

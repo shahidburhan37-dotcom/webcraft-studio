@@ -14,7 +14,7 @@ export const site = {
   timezone: 'Asia/Karachi',
   timezoneLabel: 'PKT',
   coords: '31.52° N, 74.35° E',
-  email: 'hello@webcraftstudio.pk', // TODO: update with your company email
+  email: 'shahidburhan37@gmail.com',
   whatsappDisplay: '0348 726 2032',
   whatsappNumber: '923487262032',
   whatsappHref:
@@ -25,7 +25,7 @@ export const site = {
   web3formsKey: '',
   socials: [
     { label: 'WhatsApp', href: 'https://wa.me/923487262032' },
-    { label: 'Email', href: 'mailto:hello@webcraftstudio.pk' },
+    { label: 'Email', href: 'mailto:shahidburhan37@gmail.com' },
     // Add real profile URLs below when ready:
     // { label: 'Instagram', href: 'https://instagram.com/yourhandle' },
     // { label: 'LinkedIn', href: 'https://linkedin.com/company/yourhandle' },

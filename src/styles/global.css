@@ -46,26 +46,10 @@ body {
   overflow-x: hidden;
 }
 
-/* pure solid cinema background — zero gradients */
-body::before {
-  content: none;
-}
+/* pure solid obsidian background — zero animated SVG grain repaints */
+body::before,
 body::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
-}
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
+  content: none;
 }
 
 #root { position: relative; z-index: 1; }
@@ -132,7 +116,7 @@ p { margin: 0; }
 
 /* ── Nav ───────────────────────────────────────────────────── */
 .nav { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 50; width: min(1100px, calc(100% - 2rem)); }
-.nav-pill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.6rem 0.55rem 1.3rem; background: rgba(7, 7, 9, 0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); }
+.nav-pill { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.6rem 0.55rem 1.3rem; background: rgba(7, 7, 9, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
 .nav-logo { font-family: var(--f-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
 .nav-logo span { color: var(--signal); }
 .nav-links { display: flex; gap: 1.6rem; }
@@ -471,7 +455,7 @@ p { margin: 0; }
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
   display: inline-flex; align-items: center; gap: 0.65rem;
   padding: 0.5rem 1rem 0.5rem 0.55rem; border-radius: 999px;
-  background: rgba(15, 16, 20, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(15, 16, 20, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
   transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), border-color 0.22s, box-shadow 0.22s;

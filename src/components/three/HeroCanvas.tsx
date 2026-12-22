@@ -331,7 +331,7 @@ function HeroCore({ count, isMobile }: { count: number; isMobile: boolean }) {
     <>
       <group ref={groupRef}>
         <mesh>
-          <icosahedronGeometry args={[1.18, 42]} />
+          <icosahedronGeometry args={[1.18, isMobile ? 12 : 18]} />
           <shaderMaterial vertexShader={CORE_VERT} fragmentShader={CORE_FRAG} uniforms={uniforms} />
         </mesh>
         <points ref={pointsRef} geometry={particleGeo}>
@@ -357,8 +357,8 @@ function HeroCore({ count, isMobile }: { count: number; isMobile: boolean }) {
           <meshBasicMaterial color="#f2b63d" transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
       </group>
-      <Sparkles count={isMobile ? 22 : 42} scale={[10, 6.5, 6]} size={2.0} speed={0.22} opacity={0.34} color="#f2b63d" />
-      <Sparkles count={isMobile ? 14 : 26} scale={[11, 6.5, 7]} size={1.6} speed={0.18} opacity={0.22} color="#60a5fa" />
+      <Sparkles count={isMobile ? 10 : 18} scale={[10, 6.5, 6]} size={2.0} speed={0.22} opacity={0.34} color="#f2b63d" />
+      <Sparkles count={isMobile ? 8 : 12} scale={[11, 6.5, 7]} size={1.6} speed={0.18} opacity={0.22} color="#60a5fa" />
     </>
   );
 }
@@ -376,13 +376,13 @@ export default function HeroCanvas({ active }: { active: boolean }) {
   return (
     <WebGLBoundary fallback={<StaticFallback />}>
       <Canvas
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         frameloop={active ? 'always' : 'demand'}
         camera={{ position: [0, 0, isMobile ? 6.9 : 5.5], fov: 45 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        gl={{ antialias: !isMobile, alpha: true, powerPreference: 'high-performance' }}
         style={{ width: '100%', height: '100%' }}
       >
-        <HeroCore count={isMobile ? 1600 : 4200} isMobile={isMobile} />
+        <HeroCore count={isMobile ? 550 : 1350} isMobile={isMobile} />
       </Canvas>
     </WebGLBoundary>
   );

@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { site } from '../data/site';
-import { useClock, useIsMobile, useReducedMotion } from '../lib/hooks';
+import { useClock, useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
 import Tilt3D from '../components/Tilt3D';
 import StudioShowcase from '../components/StudioShowcase';
+
+function StudioClockLabel() {
+  const time = useClock(site.timezone);
+  return (
+    <span className="mono muted">
+      {site.location.toUpperCase()} · {time} {site.timezoneLabel}
+    </span>
+  );
+}
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -37,36 +46,16 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 /** Section 2: Editorial Manifesto + Live Lighthouse Speed Benchmark + 3D Pop-Out Metrics */
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const isMobile = useIsMobile();
-  const skipShift = reduced || isMobile;
-  const time = useClock(site.timezone);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 95%', 'start 55%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
-  const leftX = useTransform(smooth, [0, 1], [-45, 0]);
-  const rightX = useTransform(smooth, [0, 1], [45, 0]);
-  const opacity = useTransform(smooth, [0, 1], [0.55, 1]);
-
   return (
-    <section id="about" className="sec-editorial" ref={sectionRef} style={{ overflow: 'hidden' }}>
+    <section id="about" className="sec-editorial">
       <div className="container">
         <div className="ed-kicker">
           <span className="mono signal">01 — THE STUDIO</span>
-          <span className="mono muted">
-            {site.location.toUpperCase()} · {time} {site.timezoneLabel}
-          </span>
+          <StudioClockLabel />
         </div>
 
         <div className="ed-split">
-          <motion.div
-            className="ed-left"
-            style={skipShift ? undefined : { x: leftX, opacity, willChange: 'transform, opacity' }}
-          >
+          <div className="ed-left">
             <h2 className="ed-manifesto">
               <Reveal>We don&apos;t ship</Reveal>
               <Reveal delay={0.07}>
@@ -96,12 +85,9 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="ed-right"
-            style={skipShift ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
-          >
+          <div className="ed-right">
             {/* Live Lighthouse Performance Benchmark */}
             <StudioShowcase />
 
@@ -121,7 +107,7 @@ export default function About() {
                 <span>{site.currentlyBuilding}</span>
               </div>
             </Tilt3D>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

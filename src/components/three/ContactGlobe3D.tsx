@@ -11,7 +11,7 @@ function GlobeMesh({ dragVel }: { dragVel: React.MutableRefObject<number> }) {
 
   const { pointsGeo, arcs, beaconPos } = useMemo(() => {
     const R = 1.68;
-    const count = 1400;
+    const count = 700;
     const positions = new Float32Array(count * 3);
     const phi = Math.PI * (3 - Math.sqrt(5));
 
@@ -45,7 +45,7 @@ function GlobeMesh({ dragVel }: { dragVel: React.MutableRefObject<number> }) {
     const builtArcs = targets.map((end, idx) => {
       const mid = origin.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(R * (1.36 + idx * 0.03));
       const curve = new THREE.QuadraticBezierCurve3(origin, mid, end);
-      return new THREE.TubeGeometry(curve, 40, 0.015, 6, false);
+      return new THREE.TubeGeometry(curve, 20, 0.015, 5, false);
     });
 
     return { pointsGeo: geo, arcs: builtArcs, beaconPos: origin };
@@ -74,7 +74,7 @@ function GlobeMesh({ dragVel }: { dragVel: React.MutableRefObject<number> }) {
     <group ref={groupRef} rotation={[0.22, -0.8, 0.08]}>
       {/* Solid dark inner sphere */}
       <mesh>
-        <sphereGeometry args={[1.64, 32, 32]} />
+        <sphereGeometry args={[1.64, 24, 24]} />
         <meshStandardMaterial color="#0b0d12" roughness={0.75} metalness={0.25} />
       </mesh>
 
@@ -141,10 +141,10 @@ export default function ContactGlobe3D({ active }: { active: boolean }) {
       </div>
       <WebGLBoundary>
         <Canvas
-          dpr={[1, 1.5]}
+          dpr={[1, 1.25]}
           frameloop={active ? 'always' : 'demand'}
           camera={{ position: [0, 0, 4.7], fov: 44 }}
-          gl={{ antialias: true, alpha: true }}
+          gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
           <ambientLight intensity={0.6} />
           <directionalLight position={[4, 5, 5]} intensity={1.8} color="#fff2d6" />

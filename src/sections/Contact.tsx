@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import { site } from '../data/site';
-import { useIsMobile, useMagnetic, useReducedMotion } from '../lib/hooks';
+import { useMagnetic } from '../lib/hooks';
 
 const ContactGlobe3D = lazy(() => import('../components/three/ContactGlobe3D'));
 
@@ -20,10 +20,7 @@ function MagneticSocial({ label, href }: { label: string; href: string }) {
 /** Section 9: Deep Solid Obsidian Concierge + Interactive 3D Dotted Globe + 3D Pop-Up Brief */
 export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
-  const globeVisible = useInView(sectionRef, { margin: '200px 0px' });
-  const reduced = useReducedMotion();
-  const isMobile = useIsMobile();
-  const skipShift = reduced || isMobile;
+  const globeVisible = useInView(sectionRef, { margin: '150px 0px' });
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -34,23 +31,6 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 95%', 'start 55%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
-  const line1X = useTransform(smooth, [0, 1], [-45, 0]);
-  const line2X = useTransform(smooth, [0, 1], [45, 0]);
-  const cardRotateX = useTransform(smooth, [0, 1], [10, 0]);
-  const cardY = useTransform(smooth, [0, 1], [40, 0]);
-  const cardScale = useTransform(smooth, [0, 1], [0.95, 1]);
-  const cardOpacity = useTransform(smooth, [0, 1], [0.55, 1]);
-
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const sx = useSpring(tiltX, { stiffness: 120, damping: 20 });
-  const sy = useSpring(tiltY, { stiffness: 120, damping: 20 });
 
   const next = () => {
     setErr('');
@@ -103,34 +83,18 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      ref={sectionRef}
-      className="sec-contact"
-      style={{ overflow: 'hidden' }}
-      onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltX.set(nx * 14);
-        tiltY.set(ny * 8);
-      }}
-      onPointerLeave={() => {
-        tiltX.set(0);
-        tiltY.set(0);
-      }}
-    >
+    <section id="contact" ref={sectionRef} className="sec-contact">
       <div className="container">
         <span className="mono signal">07 — START A PROJECT</span>
 
-        <motion.h2 className="contact-big" style={skipShift ? { marginTop: '0.8rem' } : { x: sx, y: sy, marginTop: '0.8rem' }}>
-          <motion.span style={skipShift ? undefined : { x: line1X, willChange: 'transform' }}>Let&apos;s craft</motion.span>
-          <motion.span style={skipShift ? undefined : { x: line2X, willChange: 'transform' }}>
+        <h2 className="contact-big" style={{ marginTop: '0.8rem' }}>
+          <span>Let&apos;s craft</span>
+          <span>
             <em>something</em> bold.
-          </motion.span>
-        </motion.h2>
+          </span>
+        </h2>
 
-        <div className="contact-grid" style={{ perspective: '1200px' }}>
+        <div className="contact-grid">
           <div className="contact-info">
             {/* Interactive 3D Dotted Studio Globe */}
             <Suspense fallback={<div className="globe-box" />}>
@@ -169,21 +133,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <motion.div
-            className="concierge-card"
-            style={
-              reduced
-                ? undefined
-                : {
-                    rotateX: cardRotateX,
-                    y: cardY,
-                    scale: cardScale,
-                    opacity: cardOpacity,
-                    transformOrigin: 'center bottom',
-                    willChange: 'transform, opacity',
-                  }
-            }
-          >
+          <div className="concierge-card">
             <div className="concierge-top mono">
               <span className="signal">PROJECT BRIEF</span>
               <span className="muted">STEP 0{step + 1} / 04</span>
@@ -299,7 +249,7 @@ export default function Contact() {
                 </div>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

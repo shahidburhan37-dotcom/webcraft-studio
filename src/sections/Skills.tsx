@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { marquee, skills } from '../data/site';
-import { useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 import { Reveal } from '../components/ui';
 
@@ -11,28 +10,12 @@ const PILLAR_DESC = [
   'Brand-aligned UI/UX systems in Figma, technical & local SEO setup, 98+ Lighthouse performance tuning, and full hosting + launch support.',
 ];
 
-/** Effect 3: Awwwards Clip-Path Cinema Window Expansion (framed rounded box opens to full-bleed on scroll) */
 export default function Skills() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const current = skills[active];
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'start 28%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 105, damping: 24, mass: 0.35 });
-  const clipPath = useTransform(smooth, [0, 1], ['inset(6% 9% 6% 9% round 36px)', 'inset(0% 0% 0% 0% round 0px)']);
-  const scale = useTransform(smooth, [0, 1], [0.92, 1]);
-
   return (
-    <div ref={sectionRef} style={{ background: '#070709' }}>
-      <motion.section
-        id="skills"
-        className="sec-caps"
-        style={reduced ? undefined : { clipPath, scale, willChange: 'transform, clip-path' }}
-      >
+    <section id="skills" className="sec-caps">
         <div className="container">
           <div className="caps-head">
             <div>
@@ -117,7 +100,6 @@ export default function Skills() {
             </div>
           </div>
         </div>
-      </motion.section>
-    </div>
+      </section>
   );
 }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
+import { motion, useInView, useScroll } from 'motion/react';
 import { projects, type ProjectWithImages } from '../data/projects';
 import { useIsMobile, useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
@@ -9,94 +9,67 @@ import Tilt3D from '../components/Tilt3D';
 
 const ProjectBurst = lazy(() => import('../components/three/ProjectBurst'));
 
-/** Effect 4: Each zig-zag project card swings & unfolds out of alternating 3D perspective on scroll */
+/** Lightweight GPU-composited once-on-enter reveal for each zig-zag project card */
 function PerspectiveProjectRow({ project, index }: { project: ProjectWithImages; index: number }) {
-  const rowRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const reversed = index % 2 === 1;
 
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
-    offset: ['start 95%', 'start 62%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 130, damping: 26, mass: 0.3 });
-
-  // Subtle 3D perspective unfold that settles quickly so screenshots stay bright and crisp
-  const rotateY = useTransform(smooth, [0, 1], [reversed ? -8 : 8, 0]);
-  const rotateX = useTransform(smooth, [0, 1], [5, 0]);
-  const scale = useTransform(smooth, [0, 1], [0.96, 1]);
-  const opacity = useTransform(smooth, [0, 1], [0.65, 1]);
-  const infoY = useTransform(smooth, [0, 1], [28, 0]);
-
   return (
-    <div ref={rowRef} style={{ perspective: '1200px' }}>
-      <article className={`zig-row ${reversed ? 'is-rev' : ''}`}>
-        <motion.div
-          className="zig-media"
-          style={
-            reduced
-              ? undefined
-              : {
-                  rotateY,
-                  rotateX,
-                  scale,
-                  opacity,
-                  transformStyle: 'preserve-3d',
-                  willChange: 'transform, opacity',
-                }
-          }
-        >
-          <Tilt3D maxTilt={7}>
-            <Link
-              to={`/work/${project.slug}`}
-              data-cursor-label="INSPECT"
-              onClick={() => studioAudio.playTick()}
-              style={{ display: 'block' }}
-            >
-              <BrowserFrame project={project} />
-            </Link>
-          </Tilt3D>
-        </motion.div>
+    <motion.article
+      className={`zig-row ${reversed ? 'is-rev' : ''}`}
+      initial={reduced ? undefined : { opacity: 0, y: 28 }}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="zig-media">
+        <Tilt3D maxTilt={6}>
+          <Link
+            to={`/work/${project.slug}`}
+            data-cursor-label="INSPECT"
+            onClick={() => studioAudio.playTick()}
+            style={{ display: 'block' }}
+          >
+            <BrowserFrame project={project} />
+          </Link>
+        </Tilt3D>
+      </div>
 
-        <motion.div
-          className="zig-info"
-          style={reduced ? undefined : { y: infoY, opacity, willChange: 'transform, opacity' }}
-        >
-          <div className="zig-num">0{index + 1}</div>
-          <div className="mono signal">
-            {project.role.toUpperCase()} · {project.year}
+      <div className="zig-info">
+        <div className="zig-num">0{index + 1}</div>
+        <div className="mono signal">
+          {project.role.toUpperCase()} · {project.year}
+        </div>
+        <h3>{project.title}</h3>
+        <p className="muted">{project.summary}</p>
+        {project.outcome && (
+          <div className="zig-outcome">
+            <b>IMPACT</b>
+            <span>{project.outcome}</span>
           </div>
-          <h3>{project.title}</h3>
-          <p className="muted">{project.summary}</p>
-          {project.outcome && (
-            <div className="zig-outcome">
-              <b>IMPACT</b>
-              <span>{project.outcome}</span>
-            </div>
-          )}
-          <div className="zig-tags">
-            {project.tech.map((t) => (
-              <span className="chip" key={t}>
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="zig-actions">
-            <Link
-              to={`/work/${project.slug}`}
-              className="btn btn-signal"
-              data-cursor="hover"
-              onClick={() => studioAudio.playTick()}
-            >
-              Case Study →
-            </Link>
-            <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" data-cursor="hover">
-              Live Website ↗
-            </a>
-          </div>
-        </motion.div>
-      </article>
-    </div>
+        )}
+        <div className="zig-tags">
+          {project.tech.map((t) => (
+            <span className="chip" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="zig-actions">
+          <Link
+            to={`/work/${project.slug}`}
+            className="btn btn-signal"
+            data-cursor="hover"
+            onClick={() => studioAudio.playTick()}
+          >
+            Case Study →
+          </Link>
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost" data-cursor="hover">
+            Live Website ↗
+          </a>
+        </div>
+      </div>
+    </motion.article>
   );
 }
 

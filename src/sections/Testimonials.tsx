@@ -1,23 +1,12 @@
-import { useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { testimonials } from '../data/site';
-import { useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 
-/** Section 7: Interactive 3D Stacked Physical Card Deck + IMAX Focus Pull */
+/** Section 7: Interactive 3D Stacked Physical Card Deck */
 export default function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
   const [idx, setIdx] = useState(0);
   const total = testimonials.length;
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 95%', 'start 55%'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 115, damping: 24, mass: 0.3 });
-  const scale = useTransform(smooth, [0, 1], [1.05, 1]);
-  const opacity = useTransform(smooth, [0, 1], [0.55, 1]);
 
   const step = (delta: number) => {
     studioAudio.playTick();
@@ -25,12 +14,9 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonials" className="sec-spotlight" ref={sectionRef} style={{ overflow: 'hidden' }}>
+    <section id="testimonials" className="sec-spotlight" style={{ overflow: 'hidden' }}>
       <div className="container">
-        <motion.div
-          className="spot-wrap"
-          style={reduced ? undefined : { scale, opacity, willChange: 'transform, opacity' }}
-        >
+        <div className="spot-wrap">
           <span className="mono signal">05 — CLIENT VOICES</span>
           <h2 className="sec-title" style={{ marginBottom: '0.2rem' }}>
             What clients <em>say</em>
@@ -108,7 +94,7 @@ export default function Testimonials() {
               Next →
             </button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

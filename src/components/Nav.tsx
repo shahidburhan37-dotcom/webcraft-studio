@@ -13,8 +13,16 @@ export const NAV_ITEMS = [
   { id: 'contact', label: 'CONTACT' },
 ];
 
-export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
+function StudioTimeText() {
   const time = useClock(site.timezone);
+  return (
+    <>
+      {time} {site.timezoneLabel}
+    </>
+  );
+}
+
+export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const goTo = useGoTo();
   const [open, setOpen] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
@@ -63,7 +71,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           <div className="nav-right">
             <span className="nav-clock" title="Studio local time">
               {site.available && <span className="dot" />}
-              {site.available ? 'OPEN FOR CLIENTS' : 'BOOKED'} · {time} {site.timezoneLabel}
+              {site.available ? 'OPEN FOR CLIENTS' : 'BOOKED'} · <StudioTimeText />
             </span>
             <button
               className={`audio-btn nav-desktop-only ${audioOn ? 'on' : ''}`}
@@ -143,7 +151,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               </button>
             </div>
             <p className="mono muted" style={{ marginTop: '1.6rem' }}>
-              {time} {site.timezoneLabel} · WhatsApp {site.whatsappDisplay}
+              <StudioTimeText /> · WhatsApp {site.whatsappDisplay}
             </p>
           </motion.div>
         )}
