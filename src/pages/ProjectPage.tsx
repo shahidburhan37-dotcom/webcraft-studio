@@ -58,6 +58,12 @@ export default function ProjectPage() {
           <div>
             <span className="mono signal">[ OVERVIEW ]</span>
             <h2 style={{ marginTop: '0.8rem' }}>{project.summary}</h2>
+            {project.outcome && (
+              <div className="zig-outcome" style={{ marginTop: '1.2rem' }}>
+                <b>IMPACT</b>
+                <span>{project.outcome}</span>
+              </div>
+            )}
           </div>
           <p>{project.body ?? 'A custom web experience built for performance, responsiveness, and tactile motion.'}</p>
         </div>

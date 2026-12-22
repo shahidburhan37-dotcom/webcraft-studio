@@ -33,11 +33,11 @@ export default function Tilt3D({
   }
 
   return (
-    <div style={{ perspective: '1000px' }}>
+    <div style={{ perspective: '1000px', height: '100%', display: 'flex', flexDirection: 'column', flex: 1 }}>
       <motion.div
         ref={ref}
         className={`tilt3d ${className}`}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d', willChange: 'transform' }}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d', willChange: 'transform', flex: 1 }}
         onPointerMove={(e) => {
           const r = ref.current?.getBoundingClientRect();
           if (!r) return;

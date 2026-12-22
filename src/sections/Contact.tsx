@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
-import { useMagnetic, useReducedMotion } from '../lib/hooks';
+import { useIsMobile, useMagnetic, useReducedMotion } from '../lib/hooks';
 
 const ContactGlobe3D = lazy(() => import('../components/three/ContactGlobe3D'));
 
@@ -22,6 +22,8 @@ export default function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const globeVisible = useInView(sectionRef, { margin: '200px 0px' });
   const reduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const skipShift = reduced || isMobile;
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -35,15 +37,15 @@ export default function Contact() {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'start 32%'],
+    offset: ['start 95%', 'start 55%'],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.35 });
-  const line1X = useTransform(smooth, [0, 1], [-85, 0]);
-  const line2X = useTransform(smooth, [0, 1], [85, 0]);
-  const cardRotateX = useTransform(smooth, [0, 1], [20, 0]);
-  const cardY = useTransform(smooth, [0, 1], [85, 0]);
-  const cardScale = useTransform(smooth, [0, 1], [0.9, 1]);
-  const cardOpacity = useTransform(smooth, [0, 0.5, 1], [0.15, 0.85, 1]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
+  const line1X = useTransform(smooth, [0, 1], [-45, 0]);
+  const line2X = useTransform(smooth, [0, 1], [45, 0]);
+  const cardRotateX = useTransform(smooth, [0, 1], [10, 0]);
+  const cardY = useTransform(smooth, [0, 1], [40, 0]);
+  const cardScale = useTransform(smooth, [0, 1], [0.95, 1]);
+  const cardOpacity = useTransform(smooth, [0, 1], [0.55, 1]);
 
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
@@ -121,9 +123,9 @@ export default function Contact() {
       <div className="container">
         <span className="mono signal">07 — START A PROJECT</span>
 
-        <motion.h2 className="contact-big" style={{ x: sx, y: sy, marginTop: '0.8rem' }}>
-          <motion.span style={reduced ? undefined : { x: line1X, willChange: 'transform' }}>Let&apos;s craft</motion.span>
-          <motion.span style={reduced ? undefined : { x: line2X, willChange: 'transform' }}>
+        <motion.h2 className="contact-big" style={skipShift ? { marginTop: '0.8rem' } : { x: sx, y: sy, marginTop: '0.8rem' }}>
+          <motion.span style={skipShift ? undefined : { x: line1X, willChange: 'transform' }}>Let&apos;s craft</motion.span>
+          <motion.span style={skipShift ? undefined : { x: line2X, willChange: 'transform' }}>
             <em>something</em> bold.
           </motion.span>
         </motion.h2>

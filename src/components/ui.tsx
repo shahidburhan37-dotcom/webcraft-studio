@@ -7,10 +7,13 @@ import { useScramble } from '../lib/hooks';
 export function SectionHead({ label, index }: { label: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0 });
-  const text = useScramble(`[ ${label} / ${String(index).padStart(3, '0')} ]`, inView, 650);
+  const finalLabel = `[ ${label} / ${String(index).padStart(3, '0')} ]`;
+  const text = useScramble(finalLabel, inView, 320);
   return (
     <div className="sec-head" ref={ref}>
-      <span className="mono">{inView ? text : `[ ${label} / ${String(index).padStart(3, '0')} ]`}</span>
+      <span className="mono" aria-label={finalLabel}>
+        {inView ? text : finalLabel}
+      </span>
     </div>
   );
 }
@@ -39,9 +42,9 @@ export function Reveal({
     <span ref={wrapRef} style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.08em' }}>
       <M
         style={{ display: 'block' }}
-        initial={{ y: '105%', opacity: 0.001 }}
-        animate={visible ? { y: 0, opacity: 1 } : { y: '105%', opacity: 0.001 }}
-        transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ y: '42%', opacity: 0.01 }}
+        animate={visible ? { y: 0, opacity: 1 } : { y: '42%', opacity: 0.01 }}
+        transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </M>

@@ -4,7 +4,6 @@ import { AnimatePresence, MotionConfig } from 'motion/react';
 import { initLenis, scrollToTarget } from './lib/lenis';
 import { useReducedMotion } from './lib/hooks';
 import { studioAudio } from './lib/audio';
-import Preloader from './components/Preloader';
 import Nav from './components/Nav';
 import Cursor from './components/Cursor';
 import CommandPalette from './components/CommandPalette';
@@ -21,7 +20,6 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 export default function App() {
   const location = useLocation();
   const reduced = useReducedMotion();
-  const [loading, setLoading] = useState(() => !reduced && !sessionStorage.getItem('booted'));
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [termOpen, setTermOpen] = useState(false);
 
@@ -55,17 +53,6 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence>
-        {loading && (
-          <Preloader
-            onDone={() => {
-              sessionStorage.setItem('booted', '1');
-              setLoading(false);
-            }}
-          />
-        )}
-      </AnimatePresence>
-
       <Cursor />
       <Nav onOpenPalette={() => setPaletteOpen(true)} />
 
@@ -73,7 +60,7 @@ export default function App() {
         <Transition key={location.pathname}>
           <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
             <Routes location={location}>
-              <Route path="/" element={<Home ready={!loading} />} />
+              <Route path="/" element={<Home ready />} />
               <Route path="/work/:slug" element={<ProjectPage />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:slug" element={<BlogPost />} />

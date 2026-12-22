@@ -5,7 +5,6 @@ import Hero from '../sections/Hero';
 import About from '../sections/About';
 import Skills from '../sections/Skills';
 import Work from '../sections/Work';
-import WhatsAppCta from '../sections/WhatsAppCta';
 import Experience from '../sections/Experience';
 import Testimonials from '../sections/Testimonials';
 import BlogPreview from '../sections/BlogPreview';
@@ -28,7 +27,6 @@ export default function Home({ ready }: { ready: boolean }) {
       <About />
       <Skills />
       <Work />
-      <WhatsAppCta />
       <Experience />
       <Testimonials />
       <BlogPreview />

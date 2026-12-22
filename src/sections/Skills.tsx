@@ -27,7 +27,7 @@ export default function Skills() {
   const scale = useTransform(smooth, [0, 1], [0.92, 1]);
 
   return (
-    <div ref={sectionRef} style={{ background: '#05060a' }}>
+    <div ref={sectionRef} style={{ background: '#070709' }}>
       <motion.section
         id="skills"
         className="sec-caps"

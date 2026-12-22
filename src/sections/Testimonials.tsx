@@ -13,11 +13,11 @@ export default function Testimonials() {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'start 35%'],
+    offset: ['start 95%', 'start 55%'],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 105, damping: 24, mass: 0.35 });
-  const scale = useTransform(smooth, [0, 1], [1.14, 1]);
-  const opacity = useTransform(smooth, [0, 0.65, 1], [0.15, 0.85, 1]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 115, damping: 24, mass: 0.3 });
+  const scale = useTransform(smooth, [0, 1], [1.05, 1]);
+  const opacity = useTransform(smooth, [0, 1], [0.55, 1]);
 
   const step = (delta: number) => {
     studioAudio.playTick();

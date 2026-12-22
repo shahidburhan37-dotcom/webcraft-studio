@@ -25,15 +25,17 @@ export const site = {
   web3formsKey: '',
   socials: [
     { label: 'WhatsApp', href: 'https://wa.me/923487262032' },
-    { label: 'Instagram', href: 'https://instagram.com/' }, // TODO
-    { label: 'LinkedIn', href: 'https://linkedin.com/' }, // TODO
-    { label: 'GitHub', href: 'https://github.com/' }, // TODO
+    { label: 'Email', href: 'mailto:hello@webcraftstudio.pk' },
+    // Add real profile URLs below when ready:
+    // { label: 'Instagram', href: 'https://instagram.com/yourhandle' },
+    // { label: 'LinkedIn', href: 'https://linkedin.com/company/yourhandle' },
+    // { label: 'GitHub', href: 'https://github.com/yourhandle' },
   ],
   stats: [
-    { value: 25, suffix: '+', label: 'Websites launched' },
-    { value: 100, suffix: '%', label: 'Client satisfaction' },
-    { value: 98, suffix: '+', label: 'Avg. Lighthouse' },
-    { value: 24, suffix: 'h', label: 'Reply time' },
+    { value: 100, suffix: '%', label: 'Custom code (no templates)' },
+    { value: 98, suffix: '+', label: 'Target Lighthouse score' },
+    { value: 14, suffix: 'd', label: 'Typical launch window' },
+    { value: 24, suffix: 'h', label: 'Direct reply time' },
   ],
 };
 
@@ -124,10 +126,5 @@ export const testimonials = [
     quote: 'They captured the craftsmanship of our wrought iron work beautifully. Every visitor on mobile and desktop compliments the website.',
     name: 'Mian Steel Arts',
     role: 'Lahore Ironwork Specialists',
-  },
-  {
-    quote: 'Clear communication, fast turnaround, and an end result that looks far more expensive than agencies charging 5× more.',
-    name: 'Verified Client',
-    role: 'E-Commerce Founder',
   },
 ];

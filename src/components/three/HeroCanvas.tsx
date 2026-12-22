@@ -93,22 +93,22 @@ const CORE_FRAG = /* glsl */ `
     float softboxCyan = smoothstep(0.52, 0.95, dot(R, normalize(vec3(-0.78, -0.3, 0.6))));
     float anamorphicStreak = exp(-abs(R.y + 0.06) * 11.0);
 
-    vec3 obsidian = vec3(0.018, 0.024, 0.042);
-    vec3 gold = vec3(0.961, 0.725, 0.259);
-    vec3 copper = vec3(0.88, 0.48, 0.16);
-    vec3 cyan = vec3(0.220, 0.741, 0.973);
-    vec3 pearl = vec3(1.0, 0.96, 0.88);
+    vec3 obsidian = vec3(0.022, 0.024, 0.032);
+    vec3 gold = vec3(0.949, 0.714, 0.239);
+    vec3 copper = vec3(0.84, 0.46, 0.16);
+    vec3 cyan = vec3(0.32, 0.58, 0.88);
+    vec3 pearl = vec3(0.98, 0.95, 0.88);
 
     float iri = 0.5 + 0.5 * sin(N.x * 2.8 + N.y * 2.4 + vDisp * 6.0 + uTime * 0.6);
-    vec3 rimCol = mix(gold, cyan, smoothstep(0.28, 0.82, iri));
+    vec3 rimCol = mix(gold, cyan, smoothstep(0.36, 0.88, iri));
 
     vec3 col = obsidian;
-    col += mix(gold, pearl, 0.45) * softboxGold * 0.9;
-    col += cyan * softboxCyan * 0.65;
-    col += mix(cyan, gold, 0.5) * anamorphicStreak * 0.28;
-    col += rimCol * fresnel * (1.35 + uCharge * 1.15 + uAudio * 0.95);
-    col += copper * smoothstep(0.05, 0.22, vDisp) * 0.35;
-    col += mix(gold, pearl, 0.55) * vShockBand * 2.0;
+    col += mix(gold, pearl, 0.4) * softboxGold * 0.82;
+    col += cyan * softboxCyan * 0.45;
+    col += mix(cyan, gold, 0.62) * anamorphicStreak * 0.22;
+    col += rimCol * fresnel * (1.2 + uCharge * 1.1 + uAudio * 0.9);
+    col += copper * smoothstep(0.05, 0.22, vDisp) * 0.32;
+    col += mix(gold, pearl, 0.55) * vShockBand * 1.85;
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -174,14 +174,14 @@ const PARTICLE_FRAG = /* glsl */ `
 
     float strength = pow(smoothstep(0.5, 0.03, d), 1.65);
 
-    vec3 gold = vec3(0.961, 0.725, 0.259);
-    vec3 cyan = vec3(0.220, 0.741, 0.973);
-    vec3 warmWhite = vec3(1.0, 0.96, 0.88);
+    vec3 gold = vec3(0.949, 0.714, 0.239);
+    vec3 cyan = vec3(0.35, 0.60, 0.90);
+    vec3 warmWhite = vec3(0.98, 0.95, 0.88);
 
-    vec3 col = mix(gold, cyan, smoothstep(0.45, 0.94, vMix));
-    col = mix(col, warmWhite, smoothstep(0.28, 0.0, d) * 0.42);
+    vec3 col = mix(gold, cyan, smoothstep(0.54, 0.96, vMix));
+    col = mix(col, warmWhite, smoothstep(0.28, 0.0, d) * 0.35);
 
-    gl_FragColor = vec4(col, strength * vAlpha);
+    gl_FragColor = vec4(col, strength * vAlpha * 0.78);
   }
 `;
 
@@ -346,25 +346,25 @@ function HeroCore({ count, isMobile }: { count: number; isMobile: boolean }) {
         </points>
         <mesh ref={ringRef} rotation={[1.15, 0.2, 0]}>
           <torusGeometry args={[2.38, 0.005, 8, 128]} />
-          <meshBasicMaterial color="#f5b942" transparent opacity={0.34} />
+          <meshBasicMaterial color="#f2b63d" transparent opacity={0.3} />
         </mesh>
         <mesh ref={ring2Ref} rotation={[0.5, 0.8, 0]}>
           <torusGeometry args={[2.75, 0.004, 8, 128]} />
-          <meshBasicMaterial color="#38bdf8" transparent opacity={0.26} />
+          <meshBasicMaterial color="#60a5fa" transparent opacity={0.2} />
         </mesh>
         <mesh ref={shockRingRef} visible={false}>
           <ringGeometry args={[0.96, 1.0, 96]} />
-          <meshBasicMaterial color="#f5b942" transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
+          <meshBasicMaterial color="#f2b63d" transparent opacity={0} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
       </group>
-      <Sparkles count={isMobile ? 28 : 55} scale={[10, 6.5, 6]} size={2.2} speed={0.25} opacity={0.45} color="#f5b942" />
-      <Sparkles count={isMobile ? 20 : 40} scale={[11, 6.5, 7]} size={1.8} speed={0.2} opacity={0.35} color="#38bdf8" />
+      <Sparkles count={isMobile ? 22 : 42} scale={[10, 6.5, 6]} size={2.0} speed={0.22} opacity={0.34} color="#f2b63d" />
+      <Sparkles count={isMobile ? 14 : 26} scale={[11, 6.5, 7]} size={1.6} speed={0.18} opacity={0.22} color="#60a5fa" />
     </>
   );
 }
 
 function StaticFallback() {
-  return <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#050608' }} />;
+  return <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#070709' }} />;
 }
 
 export default function HeroCanvas({ active }: { active: boolean }) {

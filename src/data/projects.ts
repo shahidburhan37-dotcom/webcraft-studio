@@ -11,6 +11,7 @@ export interface Project {
   url: string;
   repo?: string;
   summary: string;
+  outcome?: string;
   body?: string;
   role: string;
   tech: string[];
@@ -25,6 +26,7 @@ const raw: Project[] = [
     title: 'NutraNoir',
     url: 'https://nutranoir.vercel.app/',
     summary: 'Luxury artisanal, plant-based functional chocolate storefront with immersive packaging storytelling.',
+    outcome: 'Interactive 360° packaging tour & luxury storefront experience',
     body: 'Designed and built a rich dark-luxury web experience for NutraNoir — featuring a custom intro sequence, 360° packaging showcase ("Our Packaging In Every Angle"), ingredient storytelling, and a streamlined shop flow deployed on Vercel.',
     role: 'Design & Development',
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
@@ -36,6 +38,7 @@ const raw: Project[] = [
     title: 'Pak Aluminium & Steel',
     url: 'https://pakaluminum.com/',
     summary: 'Precision aluminium & steel fabrication website for windows, railings, doors, and custom architectural builds.',
+    outcome: 'Direct WhatsApp & quote funnel showcasing 500+ completed builds',
     body: 'Built the official corporate website for Pak Aluminium & Steel in Pakistan — highlighting 10+ years of expertise and 500+ completed projects with product categories, fabrication process walkthroughs, WhatsApp lead capture, and quote request funnels.',
     role: 'Full-Stack Web Development',
     tech: ['React', 'Tailwind CSS', 'SEO', 'WhatsApp API'],
@@ -47,6 +50,7 @@ const raw: Project[] = [
     title: 'Mian Steel Arts',
     url: 'https://miansteelarts.vercel.app/',
     summary: 'Handcrafted wrought iron gates, doors, railings & architectural ironwork showcase in Lahore.',
+    outcome: 'Mobile-first visual catalog with instant WhatsApp inquiry paths',
     body: 'Created a high-impact visual showcase for Mian Steel Arts in Lahore — spotlighting bespoke residential and commercial wrought iron gates, project galleries, client reviews, and instant WhatsApp & quote conversion paths.',
     role: 'Design & Development',
     tech: ['React', 'Tailwind CSS', 'Motion', 'Vercel'],

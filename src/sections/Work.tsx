@@ -17,16 +17,16 @@ function PerspectiveProjectRow({ project, index }: { project: ProjectWithImages;
 
   const { scrollYProgress } = useScroll({
     target: rowRef,
-    offset: ['start end', 'start 38%'],
+    offset: ['start 95%', 'start 62%'],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.35 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 130, damping: 26, mass: 0.3 });
 
-  // Alternating 3D door-swing perspective unfold
-  const rotateY = useTransform(smooth, [0, 1], [reversed ? -18 : 18, 0]);
-  const rotateX = useTransform(smooth, [0, 1], [10, 0]);
-  const scale = useTransform(smooth, [0, 1], [0.86, 1]);
-  const opacity = useTransform(smooth, [0, 0.55, 1], [0.15, 0.85, 1]);
-  const infoY = useTransform(smooth, [0, 1], [55, 0]);
+  // Subtle 3D perspective unfold that settles quickly so screenshots stay bright and crisp
+  const rotateY = useTransform(smooth, [0, 1], [reversed ? -8 : 8, 0]);
+  const rotateX = useTransform(smooth, [0, 1], [5, 0]);
+  const scale = useTransform(smooth, [0, 1], [0.96, 1]);
+  const opacity = useTransform(smooth, [0, 1], [0.65, 1]);
+  const infoY = useTransform(smooth, [0, 1], [28, 0]);
 
   return (
     <div ref={rowRef} style={{ perspective: '1200px' }}>
@@ -68,6 +68,12 @@ function PerspectiveProjectRow({ project, index }: { project: ProjectWithImages;
           </div>
           <h3>{project.title}</h3>
           <p className="muted">{project.summary}</p>
+          {project.outcome && (
+            <div className="zig-outcome">
+              <b>IMPACT</b>
+              <span>{project.outcome}</span>
+            </div>
+          )}
           <div className="zig-tags">
             {project.tech.map((t) => (
               <span className="chip" key={t}>

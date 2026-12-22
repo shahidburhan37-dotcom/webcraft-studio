@@ -43,16 +43,11 @@ export default function Hero({ ready }: { ready: boolean }) {
           </Suspense>
         </div>
 
-        {/* HUD Corner Readouts */}
-        <div className="hero-hud tl mono">[ AGENCY / EST. {new Date().getFullYear()} ]</div>
-        <div className="hero-hud tr mono">
-          {site.coords}
-          <br />
-          <span className="signal">STUDIO.ONLINE</span>
-        </div>
-        <div className="hero-hud bl mono">
-          HOLD TO CHARGE CORE · CLICK <span className="signal">SOUND</span> FOR AUDIO
-        </div>
+        {/* Contrast scrim so hero subcopy and typography always read cleanly over 3D particles */}
+        <div className="hero-scrim" aria-hidden="true" />
+
+        {/* Minimal HUD Readouts */}
+        <div className="hero-hud tl mono">[ STUDIO · LAHORE, PK ]</div>
         <div className="hero-hud br mono">
           <span>[ SCROLL ]</span>
           <span className="scroll-line" aria-hidden="true" />
@@ -60,8 +55,9 @@ export default function Hero({ ready }: { ready: boolean }) {
 
         <div className="container hero-inner">
           <h1 className="hero-title" aria-label="WebCraft Studio">
+            <span className="sr-only">WebCraft Studio</span>
             {LINES.map((word, wi) => (
-              <span className="row" key={word} aria-hidden="true">
+              <span className={`row ${wi === 1 ? 'row-right' : ''}`} key={word} aria-hidden="true">
                 {word.split('').map((ch, ci) => (
                   <motion.span
                     className="ch"
@@ -92,26 +88,26 @@ export default function Hero({ ready }: { ready: boolean }) {
             </p>
             <div className="hero-cta">
               <button
-                ref={workBtnRef}
-                className="btn btn-signal"
-                onClick={() => {
-                  studioAudio.playTick();
-                  goTo('work');
-                }}
-                data-cursor="hover"
-              >
-                View our work →
-              </button>
-              <button
                 ref={contactBtnRef}
-                className="btn btn-ghost"
+                className="btn btn-signal"
                 onClick={() => {
                   studioAudio.playTick();
                   goTo('contact');
                 }}
                 data-cursor="hover"
               >
-                Start a project
+                Start a project →
+              </button>
+              <button
+                ref={workBtnRef}
+                className="btn btn-ghost"
+                onClick={() => {
+                  studioAudio.playTick();
+                  goTo('work');
+                }}
+                data-cursor="hover"
+              >
+                View our work
               </button>
             </div>
           </motion.div>

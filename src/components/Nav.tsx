@@ -46,10 +46,18 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
           </Link>
           <div className="nav-links">
             {NAV_ITEMS.map((n, i) => (
-              <button key={n.id} onClick={() => go(n.id)} data-cursor="hover">
+              <a
+                key={n.id}
+                href={`/#${n.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(n.id);
+                }}
+                data-cursor="hover"
+              >
                 <i>0{i + 1}/</i>
                 {n.label}
-              </button>
+              </a>
             ))}
           </div>
           <div className="nav-right">
@@ -58,7 +66,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               {site.available ? 'OPEN FOR CLIENTS' : 'BOOKED'} · {time} {site.timezoneLabel}
             </span>
             <button
-              className={`audio-btn ${audioOn ? 'on' : ''}`}
+              className={`audio-btn nav-desktop-only ${audioOn ? 'on' : ''}`}
               onClick={() => studioAudio.toggle()}
               aria-label={audioOn ? 'Mute studio audio' : 'Play studio ambient audio'}
               aria-pressed={audioOn}
@@ -73,7 +81,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
               </span>
               <span className="mono">{audioOn ? 'ON' : 'SOUND'}</span>
             </button>
-            <button className="kbd" onClick={onOpenPalette} aria-label="Open command menu" data-cursor="hover">
+            <button className="kbd nav-desktop-only" onClick={onOpenPalette} aria-label="Open command menu" data-cursor="hover">
               ⌘K
             </button>
             <button className="nav-burger" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
@@ -93,18 +101,48 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
             {NAV_ITEMS.map((n, i) => (
-              <motion.button
+              <motion.a
                 key={n.id}
-                onClick={() => go(n.id)}
+                href={`/#${n.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(n.id);
+                }}
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 + i * 0.07 }}
               >
                 <i>0{i + 1}</i>
                 {n.label}
-              </motion.button>
+              </motion.a>
             ))}
-            <p className="mono muted" style={{ marginTop: '2rem' }}>
+            <div className="mobile-menu-tools">
+              <button
+                className={`audio-btn ${audioOn ? 'on' : ''}`}
+                onClick={() => studioAudio.toggle()}
+                aria-label={audioOn ? 'Mute studio audio' : 'Play studio ambient audio'}
+                aria-pressed={audioOn}
+              >
+                <span className="eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="mono">{audioOn ? 'SOUND ON' : 'PLAY SOUND'}</span>
+              </button>
+              <button
+                className="kbd"
+                onClick={() => {
+                  setOpen(false);
+                  setTimeout(onOpenPalette, 220);
+                }}
+                aria-label="Open command menu"
+              >
+                ⌘K MENU
+              </button>
+            </div>
+            <p className="mono muted" style={{ marginTop: '1.6rem' }}>
               {time} {site.timezoneLabel} · WhatsApp {site.whatsappDisplay}
             </p>
           </motion.div>

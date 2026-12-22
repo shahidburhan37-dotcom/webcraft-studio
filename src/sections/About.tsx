@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { site } from '../data/site';
-import { useClock, useReducedMotion } from '../lib/hooks';
+import { useClock, useIsMobile, useReducedMotion } from '../lib/hooks';
 import { Reveal } from '../components/ui';
 import Tilt3D from '../components/Tilt3D';
 
@@ -41,16 +41,18 @@ export default function About() {
   const sectionRef = useRef<HTMLElement>(null);
   const cubeVisible = useInView(sectionRef, { margin: '200px 0px' });
   const reduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const skipShift = reduced || isMobile;
   const time = useClock(site.timezone);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'start 32%'],
+    offset: ['start 95%', 'start 55%'],
   });
-  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.35 });
-  const leftX = useTransform(smooth, [0, 1], [-85, 0]);
-  const rightX = useTransform(smooth, [0, 1], [85, 0]);
-  const opacity = useTransform(smooth, [0, 0.55, 1], [0.15, 0.85, 1]);
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
+  const leftX = useTransform(smooth, [0, 1], [-45, 0]);
+  const rightX = useTransform(smooth, [0, 1], [45, 0]);
+  const opacity = useTransform(smooth, [0, 1], [0.55, 1]);
 
   return (
     <section id="about" className="sec-editorial" ref={sectionRef} style={{ overflow: 'hidden' }}>
@@ -65,7 +67,7 @@ export default function About() {
         <div className="ed-split">
           <motion.div
             className="ed-left"
-            style={reduced ? undefined : { x: leftX, opacity, willChange: 'transform, opacity' }}
+            style={skipShift ? undefined : { x: leftX, opacity, willChange: 'transform, opacity' }}
           >
             <h2 className="ed-manifesto">
               <Reveal>We don&apos;t ship</Reveal>
@@ -100,7 +102,7 @@ export default function About() {
 
           <motion.div
             className="ed-right"
-            style={reduced ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
+            style={skipShift ? undefined : { x: rightX, opacity, willChange: 'transform, opacity' }}
           >
             {/* Interactive 3D Double-Cube Architectural Relic */}
             <Suspense fallback={<div className="cube-stage" />}>

@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { site } from '../data/site';
 
 export function WhatsAppIcon({ size = 20 }: { size?: number }) {
@@ -9,22 +11,58 @@ export function WhatsAppIcon({ size = 20 }: { size?: number }) {
 }
 
 export default function WhatsAppFloat() {
+  const { pathname } = useLocation();
+  const [hidden, setHidden] = useState(pathname === '/');
+
+  useEffect(() => {
+    let heroVisible = false;
+    let footerVisible = false;
+    const sync = () => setHidden(heroVisible || footerVisible);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target.classList.contains('hero')) heroVisible = entry.isIntersecting;
+          if (entry.target.classList.contains('footer')) footerVisible = entry.isIntersecting;
+        }
+        sync();
+      },
+      { threshold: 0.05 },
+    );
+
+    const attach = () => {
+      const hero = document.querySelector('.hero');
+      const footer = document.querySelector('.footer');
+      if (hero) observer.observe(hero);
+      else heroVisible = false;
+      if (footer) observer.observe(footer);
+      else footerVisible = false;
+      sync();
+    };
+
+    const timer = window.setTimeout(attach, 120);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [pathname]);
+
   return (
     <a
       href={site.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      className="wa-float"
+      className={`wa-float ${hidden ? 'is-hidden' : ''}`}
       aria-label={`Chat on WhatsApp ${site.whatsappDisplay}`}
+      aria-hidden={hidden}
+      tabIndex={hidden ? -1 : 0}
       data-cursor="hover"
     >
       <span className="wa-icon">
-        <WhatsAppIcon size={22} />
+        <WhatsAppIcon size={18} />
       </span>
       <span className="wa-label">
-        <span className="mono wa-top">
-          <span className="wa-dot" /> WHATSAPP
-        </span>
+        <span className="mono wa-top">WHATSAPP</span>
         <strong>{site.whatsappDisplay}</strong>
       </span>
     </a>
