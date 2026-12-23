@@ -28,7 +28,7 @@ export default function WhatsAppCta() {
   const watermarkX = useTransform(fullPass, [0, 1], ['-10%', '10%']);
 
   const copy = () => {
-    navigator.clipboard?.writeText('03487262032');
+    navigator.clipboard?.writeText('+923254313870');
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -78,7 +78,7 @@ export default function WhatsAppCta() {
                     <WhatsAppIcon size={18} /> Chat on WhatsApp Now →
                   </a>
                   <button type="button" className="btn btn-ghost" onClick={copy} data-cursor="hover">
-                    {copied ? '✔ Copied 03487262032' : 'Copy Number'}
+                    {copied ? '✔ Copied +92 325 4313870' : 'Copy Number'}
                   </button>
                 </div>
               </div>

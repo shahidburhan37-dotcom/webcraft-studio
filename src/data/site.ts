@@ -15,16 +15,16 @@ export const site = {
   timezoneLabel: 'PKT',
   coords: '31.52° N, 74.35° E',
   email: 'shahidburhan37@gmail.com',
-  whatsappDisplay: '0348 726 2032',
-  whatsappNumber: '923487262032',
+  whatsappDisplay: '+92 325 4313870',
+  whatsappNumber: '923254313870',
   whatsappHref:
-    'https://wa.me/923487262032?text=Hi%20Harborfold%20Studio!%20I%20saw%20your%20website%20and%20want%20to%20get%20a%20website%20built.',
+    'https://wa.me/923254313870?text=Hi%20Harborfold%20Studio!%20I%20saw%20your%20website%20and%20want%20to%20get%20a%20website%20built.',
   available: true,
   currentlyBuilding: 'Custom 3D brand sites & high-converting storefronts for Q1 clients',
   // Get a free key at https://web3forms.com — leave empty to fall back to mailto:
   web3formsKey: '',
   socials: [
-    { label: 'WhatsApp', href: 'https://wa.me/923487262032' },
+    { label: 'WhatsApp', href: 'https://wa.me/923254313870' },
     { label: 'Email', href: 'mailto:shahidburhan37@gmail.com' },
     // Add real profile URLs below when ready:
     // { label: 'Instagram', href: 'https://instagram.com/yourhandle' },
