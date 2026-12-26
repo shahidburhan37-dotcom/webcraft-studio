@@ -1,37 +1,57 @@
 import { lazy, Suspense, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { site } from '../data/site';
-import { useGoTo, useMagnetic } from '../lib/hooks';
+import { ScrollTrigger, useGSAP } from '../lib/gsap';
+import { useGoTo, useMagnetic, useReducedMotion } from '../lib/hooks';
 import { studioAudio } from '../lib/audio';
 
-const HeroCanvas = lazy(() => import('../components/three/HeroCanvas'));
+const FoldSculptureCanvas = lazy(() => import('../components/three/FoldSculptureCanvas'));
 
 const LINES = ['HARBORFOLD', 'STUDIO'];
 
 export default function Hero({ ready }: { ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollProgressRef = useRef(0);
   const inView = useInView(sectionRef, { margin: '120px 0px' });
+  const reduced = useReducedMotion();
   const goTo = useGoTo();
   const workBtnRef = useMagnetic<HTMLButtonElement>(0.24);
   const contactBtnRef = useMagnetic<HTMLButtonElement>(0.24);
 
+  // Smoothly unfold the 12-blade obsidian & gold 3D monolith as the visitor scrolls through the Hero
+  useGSAP(
+    () => {
+      if (!sectionRef.current || reduced) return;
+      const st = ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom top',
+        onUpdate: (self) => {
+          scrollProgressRef.current = self.progress;
+        },
+      });
+      return () => st.kill();
+    },
+    { scope: sectionRef, dependencies: [reduced] },
+  );
+
   return (
     <section className="hero" ref={sectionRef} aria-label="Harborfold Studio Introduction">
       <div style={{ position: 'relative', height: '100%' }}>
-        {/* 3D Liquid Core + Particles live ONLY in the Hero */}
+        {/* Signature Interactive Obsidian & Gold 3D Origami Monolith */}
         <div className="hero-canvas" aria-hidden="true">
           <Suspense fallback={null}>
-            <HeroCanvas active={inView} />
+            <FoldSculptureCanvas active={inView && !reduced} scrollProgressRef={scrollProgressRef} />
           </Suspense>
         </div>
 
-        {/* Contrast scrim so hero subcopy and typography always read cleanly over 3D particles */}
+        {/* Contrast scrim so hero subcopy and typography always read cleanly over 3D sculpture */}
         <div className="hero-scrim" aria-hidden="true" />
 
         {/* Minimal HUD Readouts */}
         <div className="hero-hud tl mono">[ STUDIO · LAHORE, PK ]</div>
         <div className="hero-hud br mono">
-          <span>[ SCROLL ]</span>
+          <span>[ DRAG · SCROLL TO UNFOLD ]</span>
           <span className="scroll-line" aria-hidden="true" />
         </div>
 
@@ -66,7 +86,8 @@ export default function Hero({ ready }: { ready: boolean }) {
             transition={{ duration: 0.8, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <p>
-              <strong>{site.fullName}</strong> — {site.tagline} High-converting business websites, e-commerce stores &amp; interactive 3D experiences.
+              <strong>{site.fullName}</strong> — {site.tagline} High-converting business websites, e-commerce stores
+              &amp; interactive 3D experiences.
             </p>
             <div className="hero-cta">
               <button

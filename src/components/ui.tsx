@@ -128,13 +128,22 @@ export function BrowserFrame({
         {showVideo ? (
           <video
             ref={videoRef}
-            src={project.video}
+            src={`${project.video}${project.videoStart ? `#t=${project.videoStart}` : ''}`}
             poster={project.image}
             autoPlay={video && !hoverVideo}
-            loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
+            onLoadedMetadata={(e) => {
+              const startAt = project.videoStart ?? 0;
+              if (startAt > 0 && e.currentTarget.currentTime < startAt) {
+                e.currentTarget.currentTime = startAt;
+              }
+            }}
+            onEnded={(e) => {
+              e.currentTarget.currentTime = project.videoStart ?? 0;
+              e.currentTarget.play().catch(() => {});
+            }}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
           />
         ) : src ? (

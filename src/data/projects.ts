@@ -16,6 +16,8 @@ export interface Project {
   role: string;
   tech: string[];
   year: number;
+  /** non-blank timestamp (seconds) where the recorded walkthrough begins */
+  videoStart?: number;
   /** fallback accent used for generated placeholder art */
   hue?: number;
 }
@@ -31,6 +33,7 @@ const raw: Project[] = [
     role: 'Design & Development',
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
     year: 2026,
+    videoStart: 1.8,
     hue: 38,
   },
   {
@@ -43,6 +46,7 @@ const raw: Project[] = [
     role: 'Full-Stack Web Development',
     tech: ['React', 'Tailwind CSS', 'SEO', 'WhatsApp API'],
     year: 2025,
+    videoStart: 2.9,
     hue: 152,
   },
   {
@@ -55,6 +59,7 @@ const raw: Project[] = [
     role: 'Design & Development',
     tech: ['React', 'Tailwind CSS', 'Motion', 'Vercel'],
     year: 2026,
+    videoStart: 1.5,
     hue: 162,
   },
 ];
